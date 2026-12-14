@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexis TABESSE — Ingénieur Généraliste &amp; Énergie | Portfolio Technique</title>
+    <meta name="description" content="Portfolio d'ingénieur d'Alexis TABESSE — Assistant responsable d'affaires chez Eiffage Énergie Systèmes, élève-ingénieur Arts et Métiers (Top 3,5 %).">
+
+    <!-- Typographies éditoriales & techniques : Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
+                    colors: {
+                        cobalt: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Design Tokens inspirés de Dieter Rams & Linear (Grille Suisse) */
+        :root {
+            --bg-page: #FFFFFF;
+            --bg-surface: #FFFFFF;
+            --bg-surface-muted: #F8FAFC;
+            --border-subtle: #E2E8F0;
+            --border-strong: #CBD5E1;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --accent: #1D4ED8;
+            --topo-minor: #E2E8F0;
+            --topo-major: #CBD5E1;
+            --topo-label: #94A3B8;
+        }
+
+        html.dark {
+            --bg-page: #0B0F17;
+            --bg-surface: #111827;
+            --bg-surface-muted: #161F30;
+            --border-subtle: #1E293B;
+            --border-strong: #334155;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --accent: #3B82F6;
+            --topo-minor: #162032;
+            --topo-major: #23334D;
+            --topo-label: #475569;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Surfaces éditoriales opaques au-dessus du relief topographique */
+        .editorial-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            transition: border-color 0.2s ease, transform 0.2s ease, opacity 0.25s ease, box-shadow 0.2s ease;
+        }
+
+        .editorial-card-hover:hover {
+            border-color: var(--border-strong);
+            box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+        }
+
+        html.dark .editorial-card-hover:hover {
+            box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+        }
+
+        .editorial-subcard {
+            background-color: var(--bg-surface-muted);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Cadre Portrait Studio Monochrome 9:16 (Dieter Rams / Linear) */
+        .studio-portrait-frame {
+            background-color: #121417;
+            border: 1px solid var(--border-subtle);
+            aspect-ratio: 9 / 16;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .studio-portrait-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 10%;
+            filter: contrast(1.06);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+        }
+
+        .studio-portrait-frame:hover .studio-portrait-img {
+            transform: scale(1.02);
+            filter: contrast(1.12);
+        }
+
+        /* Repères optiques de visée aux 4 angles du cadre portrait */
+        .optical-mark {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            pointer-events: none;
+            z-index: 15;
+            opacity: 0.72;
+        }
+        .optical-mark-tl { top: 50px; left: 12px; border-top: 1.5px solid #94A3B8; border-left: 1.5px solid #94A3B8; }
+        .optical-mark-tr { top: 50px; right: 12px; border-top: 1.5px solid #94A3B8; border-right: 1.5px solid #94A3B8; }
+        .optical-mark-bl { bottom: 38px; left: 12px; border-bottom: 1.5px solid #94A3B8; border-left: 1.5px solid #94A3B8; }
+        .optical-mark-br { bottom: 38px; right: 12px; border-bottom: 1.5px solid #94A3B8; border-right: 1.5px solid #94A3B8; }
+
+        /* Transitions fluides du graphique radar SVG */
+        #radar-polygon,
+        #radar-nodes circle {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Barre de défilement sobre */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+
+        /* Optimisation Export PDF / Impression (window.print) */
+        @media print {
+            #topo-backdrop-layer,
+            #site-header,
+            #mobile-menu,
+            #toast-notification,
+            #filter-controls-bar,
+            #image-lightbox,
+            .no-print {
+                display: none !important;
+            }
+
+            body {
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                font-size: 11pt !important;
+            }
+
+            .editorial-card,
+            .editorial-subcard {
+                background: #FFFFFF !important;
+                border: 1px solid #CBD5E1 !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+
+            main {
+                padding-top: 0 !important;
+                max-width: 100% !important;
+            }
+
+            .project-card {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-cobalt-700 selection:text-white transition-colors duration-200 overflow-x-hidden relative">
+
+    <!-- FOND TOPOGRAPHIQUE ALPIN IGN / SWISSTOPO ANIMÉ (MARCHING SQUARES TEMPS RÉEL) -->
+    <div id="topo-backdrop-layer" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
+        <canvas id="topo-bg-canvas" class="w-full h-full block"></canvas>
+    </div>
+
+    <!-- NOTIFICATION TOAST DISCRÈTE (REMPLACE ALERT) -->
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none transition-all duration-200">
+        <div class="editorial-card rounded-lg px-4 py-3 shadow-lg flex items-center gap-3 border-l-4 border-l-cobalt-700 dark:border-l-cobalt-500">
+            <span class="w-2 h-2 rounded-full bg-cobalt-700 dark:bg-cobalt-500 shrink-0"></span>
+            <span id="toast-message" class="text-xs font-mono font-medium text-slate-900 dark:text-slate-100">Action effectuée</span>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE DE NAVIGATION FIXE (GRILLE SUISSE) -->
+    <header id="site-header" class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Identifiant technique -->
+            <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-8 h-8 rounded-md bg-slate-950 dark:bg-white text-white dark:text-slate-950 flex items-center justify-center font-mono text-xs font-semibold tracking-tighter">
+                    AT
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-sm font-semibold tracking-tight text-slate-950 dark:text-white leading-none">Alexis TABESSE</span>
+                    <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400 mt-1">INGÉNIEUR GÉNÉRALISTE</span>
+                </div>
+            </a>
+
+            <!-- Liens Desktop -->
+            <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-600 dark:text-slate-300">
+                <a href="#competences" class="hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors py-2">Matrice Compétences</a>
+                <a href="#projets" class="hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors py-2">Études de Cas (13)</a>
+                <a href="#parcours" class="hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors py-2">Parcours &amp; Formation</a>
+                <a href="#certifications" class="hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors py-2">Certifications</a>
+                <a href="#recommandations" class="hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors py-2">Recommandations</a>
+            </nav>
+
+            <!-- Contrôles globaux : Thème, Export PDF, Menu Mobile -->
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle-btn" type="button" aria-label="Basculer le mode clair ou sombre" class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
+                    <!-- Icône Soleil (Mode sombre actif) -->
+                    <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+                    </svg>
+                    <!-- Icône Lune (Mode clair actif) -->
+                    <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button id="print-cv-btn" type="button" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-800 dark:text-slate-200 hover:border-cobalt-700 dark:hover:border-cobalt-500 hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    <span>Export PDF</span>
+                </button>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" class="md:hidden p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F17] px-4 py-3 space-y-1">
+            <a href="#competences" class="mobile-nav-link block px-3 py-2.5 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">01. Matrice Compétences</a>
+            <a href="#projets" class="mobile-nav-link block px-3 py-2.5 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">02. Études de Cas (13)</a>
+            <a href="#parcours" class="mobile-nav-link block px-3 py-2.5 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">03. Parcours &amp; Formation</a>
+            <a href="#certifications" class="mobile-nav-link block px-3 py-2.5 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">04. Certifications &amp; Langues</a>
+            <a href="#recommandations" class="mobile-nav-link block px-3 py-2.5 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">05. Recommandations</a>
+            <button type="button" onclick="window.print()" class="w-full text-left px-3 py-2.5 rounded-md text-xs font-mono font-medium text-cobalt-700 dark:text-cobalt-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                → Exporter le portfolio en PDF
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL AU-DESSUS DU FOND TOPOGRAPHIQUE (Z-INDEX: 10) -->
+    <main id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-14 sm:space-y-20">
+
+        <!-- =====================================================================
+             SECTION 1 : HERO ASYMÉTRIQUE + PORTRAIT STUDIO MONOCHROME (9:16)
+             ===================================================================== -->
+        <section aria-labelledby="hero-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+
+            <!-- Colonne Gauche : Identité, Accroche LinkedIn, Actions & 4 KPIs -->
+            <div class="lg:col-span-7 xl:col-span-8 editorial-card rounded-xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
+                <div class="space-y-5">
+                    <!-- Badge Statut & Référence -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cobalt-200 dark:border-cobalt-900 bg-cobalt-50 dark:bg-cobalt-950/60 text-cobalt-700 dark:text-cobalt-300 font-mono text-[11px] font-medium">
+                            <span class="w-2 h-2 rounded-full bg-cobalt-700 dark:bg-cobalt-400 animate-pulse"></span>
+                            <span>ARTS &amp; MÉTIERS x BUDAPEST UNIVERSITY OF TECHNOLOGY AND ECONOMICS</span>
+                        </div>
+                        <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500">REF // ENSAM-2027 • ROUEN</span>
+                    </div>
+
+                    <!-- Titre Principal & Sous-titre -->
+                    <div class="space-y-2.5">
+                        <h1 id="hero-heading" class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white">
+                            Alexis TABESSE
+                        </h1>
+                        <p class="text-base sm:text-lg font-medium text-cobalt-700 dark:text-cobalt-400">
+                            Recherche d'opportunités en pilotage d'affaires / de projets complexes.
+                        </p>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mono pt-0.5">
+                            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"></path>
+                                <circle cx="12" cy="11" r="2.5"></circle>
+                            </svg>
+                            <span>Rouen et périphérie, Normandie, France</span>
+                        </div>
+                    </div>
+
+                    <!-- Accroche issue du profil LinkedIn -->
+                    <blockquote class="border-l-2 border-cobalt-700 dark:border-cobalt-500 pl-4 py-1 space-y-2">
+                        <p class="text-sm sm:text-base text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
+                            « Je m'attaque aux systèmes complexes là où d'autres s'arrêtent : conception, pilotage de projet, optimisation de ressources. »
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Technicien devenu ingénieur, formé par l'alternance et le Programme Grande École des Arts et Métiers, j'allie rigueur d'exécution terrain (Chantier pharmaceutique, Marché de branchement Enedis, Conception électromécanique) et pilotage financier d'affaires.
+                        </p>
+                    </blockquote>
+
+                    <!-- Boutons d'action : LinkedIn + Copie Email + Exploration -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="https://www.linkedin.com/in/alexis-tabesse-33844022a/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-cobalt-700 hover:bg-cobalt-800 dark:bg-cobalt-600 dark:hover:bg-cobalt-500 text-white text-xs sm:text-sm font-medium transition-colors shadow-sm">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                            </svg>
+                            <span>Profil LinkedIn</span>
+                            <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M7 17L17 7M7 7h10v10"></path>
+                            </svg>
+                        </a>
+
+                        <button id="copy-email-btn" type="button" data-email="tabessealexis@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-cobalt-700 dark:hover:border-cobalt-500 text-slate-900 dark:text-slate-100 text-xs sm:text-sm font-mono transition-colors">
+                            <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>tabessealexis@gmail.com</span>
+                        </button>
+
+                        <a href="#competences" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors">
+                            <span>Explorer la matrice</span>
+                            <span aria-hidden="true">↓</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4 Indicateurs Clés Vérifiés (KPIs LinkedIn & Académiques) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                    <div class="editorial-subcard rounded-lg p-3.5">
+                        <div class="font-mono text-lg sm:text-xl font-bold text-slate-950 dark:text-white tracking-tight">1 / 63</div>
+                        <div class="text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 mt-0.5">Classement BUT GEII</div>
+                        <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">Major de promotion</div>
+                    </div>
+                    <div class="editorial-subcard rounded-lg p-3.5">
+                        <div class="font-mono text-lg sm:text-xl font-bold text-slate-950 dark:text-white tracking-tight">41 / 1223</div>
+                        <div class="text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 mt-0.5">Classement ENSAM</div>
+                        <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">Top 3,5 % Promo</div>
+                    </div>
+                    <div class="editorial-subcard rounded-lg p-3.5">
+                        <div class="font-mono text-lg sm:text-xl font-bold text-slate-950 dark:text-white tracking-tight">3,64/4</div>
+                        <div class="text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 mt-0.5">GPA BME Budapest</div>
+                        <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">Thermal &amp; Mech. Eng.</div>
+                    </div>
+                    <div class="editorial-subcard rounded-lg p-3.5">
+                        <div class="font-mono text-lg sm:text-xl font-bold text-slate-950 dark:text-white tracking-tight">925 / 990</div>
+                        <div class="text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 mt-0.5">Score TOEIC • ETS</div>
+                        <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">Anglais des affaires</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colonne Droite : Cadre Portrait Studio Monochrome 9:16 -->
+            <div class="lg:col-span-5 xl:col-span-4 flex flex-col">
+                <div class="studio-portrait-frame rounded-xl w-full max-w-md mx-auto lg:max-w-none flex flex-col justify-between shadow-sm group">
+                    <!-- En-tête technique JetBrains Mono -->
+                    <div class="relative z-20 px-3.5 py-2.5 bg-[#121417]/90 border-b border-slate-800 flex items-center justify-between gap-2">
+                        <span class="font-mono text-[10px] tracking-wider text-slate-300 uppercase">
+                            FIG. 01 // COURSE HOKA 10 KM PARIS CENTRE
+                        </span>
+                    </div>
+
+                    <!-- Repères optiques de visée aux 4 angles -->
+                    <span class="optical-mark optical-mark-tl" aria-hidden="true"></span>
+                    <span class="optical-mark optical-mark-tr" aria-hidden="true"></span>
+                    <span class="optical-mark optical-mark-bl" aria-hidden="true"></span>
+                    <span class="optical-mark optical-mark-br" aria-hidden="true"></span>
+
+                    <!-- Zone Image Studio -->
+                    <div class="relative flex-1 w-full h-full overflow-hidden flex items-center justify-center">
+                        <img
+                            id="studio-portrait-img"
+                            src="images/hoka.png"
+                            alt="Portrait studio monochrome d'Alexis TABESSE, ingénieur systèmes et énergie"
+                            class="studio-portrait-img"
+                        >
+
+                        <!-- Fallback Studio élégant si le fichier local est absent -->
+                        <div id="portrait-fallback-panel" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#181B20] to-[#0E1013]">
+                            <div class="w-24 h-24 rounded-full border border-slate-700 bg-slate-900/90 flex items-center justify-center mb-4 shadow-inner">
+                                <svg class="w-12 h-12 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="8" r="4"></circle>
+                                    <path d="M4 20c1.8-3.8 5-5.5 8-5.5s6.2 1.7 8 5.5"></path>
+                                </svg>
+                            </div>
+                            <div class="font-mono text-xs text-slate-200 font-semibold tracking-wider">ALEXIS TABESSE</div>
+                            <div class="font-mono text-[10px] text-slate-400 mt-1">STUDIO MONOCHROME • 9:16</div>
+                        </div>
+                    </div>
+
+                    <!-- Légende technique inférieure -->
+                    <div class="relative z-20 px-3.5 py-2 bg-[#121417]/90 border-t border-slate-800 flex items-center justify-between font-mono text-[10px] text-slate-400">
+                        <span>RATIO 9:16 • CALIBRAGE COULEUR</span>
+                        <span>10 KM 40:39 MIN</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 2 : MATRICE BIDIRECTIONNELLE COMPÉTENCES ↔ PROJETS & RADAR SVG
+             ===================================================================== -->
+        <section id="competences" aria-labelledby="skills-heading" class="space-y-6">
+            <!-- En-tête de section -->
+            <div class="editorial-card rounded-xl p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-1.5">
+                    <div class="font-mono text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 uppercase tracking-wider">
+                        01 // CARTOGRAPHIE DES COMPÉTENCES &amp; CORRÉLATION PROJETS
+                    </div>
+                    <h2 id="skills-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+                        Matrice Interactive Compétences ↔ Réalisations
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+                        Cliquez sur une compétence, un pôle d'expertise ou un sommet du radar heptagonal pour filtrer les études de cas associées et visualiser leur application opérationnelle.
+                    </p>
+                </div>
+
+                <div id="filter-controls-bar" class="flex items-center gap-2.5 shrink-0">
+                    <span id="active-filter-badge" class="font-mono text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        Vue globale (13/13 projets)
+                    </span>
+                    <button id="reset-filter-btn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-cobalt-700 hover:bg-cobalt-800 text-white font-mono text-xs font-medium transition-colors">
+                        Réinitialiser ×
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bandeau contextuel dynamique lors d'un filtrage actif -->
+            <div id="filter-context-banner" class="hidden editorial-card rounded-xl p-5 border-l-4 border-l-cobalt-700 dark:border-l-cobalt-500">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-cobalt-50 dark:bg-cobalt-950 text-cobalt-700 dark:text-cobalt-300 border border-cobalt-200 dark:border-cobalt-800" id="context-pole-label">Pôle</span>
+                            <h3 id="context-skill-title" class="text-base font-bold text-slate-950 dark:text-white">Compétence sélectionnée</h3>
+                        </div>
+                        <p id="context-skill-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                    </div>
+                    <div id="context-project-links" class="flex flex-wrap items-center gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Grille Matrice (4 Pôles à gauche/centre + Radar Heptagonal SVG à droite) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- 4 Pôles de compétences (Colonnes 1 à 8) -->
+                <div id="skills-poles-container" class="lg:col-span-7 xl:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Généré dynamiquement en JavaScript -->
+                </div>
+
+                <!-- Graphique Radar SVG Heptagonal à 7 Axes (Colonnes 9 à 12) -->
+                <div class="lg:col-span-5 xl:col-span-4 editorial-card rounded-xl p-6 flex flex-col justify-between gap-4">
+                    <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                        <div>
+                            <span class="font-mono text-[10px] text-slate-400 uppercase block">SPECTRE D'INGÉNIERIE</span>
+                            <h3 class="text-sm font-bold text-slate-950 dark:text-white">Radar Heptagonal (7 Axes)</h3>
+                        </div>
+                        <span id="radar-mode-tag" class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                            PROFIL GLOBAL
+                        </span>
+                    </div>
+
+                    <!-- SVG Radar Interactif -->
+                    <div class="w-full flex items-center justify-center py-2">
+                        <svg id="skills-radar-svg" viewBox="0 0 390 340" class="w-full max-w-[380px] h-auto select-none" role="img" aria-label="Graphique radar heptagonal des 7 axes de compétences d'Alexis Tabesse">
+                            <!-- Grilles heptagonales concentriques (25%, 50%, 75%, 100%) -->
+                            <g id="radar-grid" fill="none" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="1"></g>
+                            <!-- Axes radiaux -->
+                            <g id="radar-axes" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="1" stroke-dasharray="2,2"></g>
+                            <!-- Polygone de performance dynamique -->
+                            <polygon id="radar-polygon" points="" fill="rgba(29, 78, 216, 0.16)" stroke="#1D4ED8" stroke-width="2"></polygon>
+                            <!-- Nœuds cliquables sur les 7 axes -->
+                            <g id="radar-nodes"></g>
+                            <!-- Libellés des 7 axes -->
+                            <g id="radar-labels" class="font-mono text-[10px] fill-slate-600 dark:fill-slate-300"></g>
+                        </svg>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                        <span>Cliquer sur un sommet pour filtrer</span>
+                        <span class="text-cobalt-700 dark:text-cobalt-400">ÉCHELLE 0–100</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 3 : 13 ÉTUDES DE CAS TECHNIQUES (DÉTAIL EN MODALE 4 VOLETS)
+             ===================================================================== -->
+        <section id="projets" aria-labelledby="projects-heading" class="space-y-6">
+            <div class="editorial-card rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="space-y-1.5">
+                    <div class="font-mono text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 uppercase tracking-wider">
+                        02 // RÉALISATIONS INDUSTRIELLES &amp; PROJETS D'INGÉNIERIE
+                    </div>
+                    <h2 id="projects-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+                        Études de Cas &amp; Dossiers Techniques
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                        Sélectionnez une réalisation pour consulter le dossier complet structuré en 4 volets (Contexte, Méthodologie, Compétences, Résultats).
+                    </p>
+                </div>
+                <div class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                    13 DOSSIERS DOCUMENTÉS
+                </div>
+            </div>
+
+            <!-- Grille des 13 Études de Cas -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Généré dynamiquement en JavaScript -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 4 : CHRONOLOGIE PARCOURS PROFESSIONNEL & FORMATIONS
+             ===================================================================== -->
+        <section id="parcours" aria-labelledby="timeline-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Colonne Expériences Professionnelles (7 colonnes) -->
+            <div class="lg:col-span-7 editorial-card rounded-xl p-6 sm:p-8 space-y-6">
+                <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <span class="font-mono text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 uppercase tracking-wider">
+                        03 // EXPÉRIENCE INDUSTRIELLE &amp; TERRAIN
+                    </span>
+                    <h2 id="timeline-heading" class="text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white mt-1">
+                        Parcours Professionnel &amp; Associatif
+                    </h2>
+                </div>
+
+                <div class="relative border-l border-slate-200 dark:border-slate-800 ml-2.5 space-y-7">
+                    <!-- Poste 1 : Eiffage Rouen -->
+                    <article class="relative pl-6">
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-cobalt-700 dark:bg-cobalt-500 ring-4 ring-white dark:ring-[#111827]"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">Assistant responsable d'affaires</h3>
+                            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-cobalt-50 dark:bg-cobalt-950 text-cobalt-700 dark:text-cobalt-300 border border-cobalt-200 dark:border-cobalt-800">
+                                Sept. 2026 – Aujourd'hui
+                            </span>
+                        </div>
+                        <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">
+                            Eiffage Énergie Systèmes • Rouen, Normandie (Alternance 1 an)
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                            Pilotage technique et financier d'affaires électriques industrielles, tertiaires, photovoltaïques : élaboration des plans de prévention, consultation fournisseurs, gestion des achats et suivi d'exécution chantier.
+                        </p>
+                    </article>
+
+                    <!-- Poste 2 : Eiffage Novo Nordisk -->
+                    <article class="relative pl-6">
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#111827]"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">Assistant responsable d'affaires — Grand Projet</h3>
+                            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Juin 2026 – Sept. 2026</span>
+                        </div>
+                        <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">
+                            Eiffage Énergie Systèmes • Chartres, Centre-Val de Loire (Stage 4 mois)
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                            Coordination terrain sur un projet pharmaceutique majeur : suivi des contrôles qualité et levées de réserves, reporting d'avancement, interface sous-traitants &amp; maîtrise d'œuvre, développement de méthodes de travail.
+                        </p>
+                    </article>
+
+                    <!-- Poste 3 : Formula Student -->
+                    <article class="relative pl-6">
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#111827]"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">Responsable du département Génie Électrique</h3>
+                            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Sept. 2024 – Avr. 2026</span>
+                        </div>
+                        <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">
+                            Formula Student Arts &amp; Métiers • 1 an 8 mois
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                            Direction de l'équipe génie électrique du monoplace : architecture de distribution d'énergie, conception des faisceaux, intégration électronique et conformité au règlement technique international.
+                        </p>
+                    </article>
+
+                    <!-- Poste 4 : Eiffage Le Havre -->
+                    <article class="relative pl-6">
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#111827]"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">Assistant responsable d'affaires — Marché ENEDIS</h3>
+                            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Juin 2025 – Sept. 2025</span>
+                        </div>
+                        <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">
+                            Eiffage Énergie Systèmes • Le Havre, Normandie (Stage 4 mois)
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                            Gestion opérationnelle du marché de branchements ENEDIS et développement d'un outil automatisé sous Excel / VBA pour le chiffrage, la planification des équipes et le suivi de rentabilité.
+                        </p>
+                    </article>
+
+                    <!-- Poste 5 : Technomap -->
+                    <article class="relative pl-6">
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#111827]"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">Technicien développement automobile</h3>
+                            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Août 2023 – Août 2024</span>
+                        </div>
+                        <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">
+                            Technomap • Normandie (Alternance 1 an)
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                            Développement logiciel embarqué et prototypage électronique sur microcontrôleurs STM32 et Microchip PIC pour bancs d'essais et systèmes automobiles.
+                        </p>
+                    </article>
+
+                    <!-- Poste 6 : Ekium -->
+                    <article class="relative pl-6">
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#111827]"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">Technicien d'études EIA</h3>
+                            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Sept. 2022 – Août 2023</span>
+                        </div>
+                        <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">
+                            Ekium • Normandie (Alternance 1 an)
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                            Réalisation de schémas électriques unifilaires/multifilaires, carnets de câbles et plans d'implantation sous AutoCAD 2D pour des installations industrielles.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Colonne Formations, Certifications & Langues (5 colonnes) -->
+            <div id="certifications" class="lg:col-span-5 space-y-6">
+
+                <!-- Bloc Formations -->
+                <div class="editorial-card rounded-xl p-6 sm:p-8 space-y-5">
+                    <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                        <span class="font-mono text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 uppercase tracking-wider">
+                            04 // CURSUS ACADÉMIQUE
+                        </span>
+                        <h2 class="text-xl font-bold tracking-tight text-slate-950 dark:text-white mt-1">
+                            De Technicien à Ingénieur
+                        </h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- ENSAM -->
+                        <div class="editorial-subcard rounded-lg p-4 space-y-1.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="text-sm font-bold text-slate-950 dark:text-white">Arts et Métiers — Programme Grande École</h3>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cobalt-700 text-white shrink-0">TOP 3,5 %</span>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">École Nationale Supérieure d'Arts et Métiers (ENSAM) • Ingénierie</p>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                                <span>Sept. 2024 – Sept. 2027</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-200">Rang : 41 / 1223</span>
+                            </div>
+                        </div>
+
+                        <!-- BME Budapest -->
+                        <div class="editorial-subcard rounded-lg p-4 space-y-1.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="text-sm font-bold text-slate-950 dark:text-white">Budapest University of Technology and Economics (BME)</h3>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cobalt-700 text-white shrink-0">GPA 3,64/4</span>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">Semestre d'échange • Mechanical Engineering &amp; Thermal Energy</p>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                                <span>Févr. 2026 – Juin 2026</span>
+                            </div>
+                        </div>
+
+                        <!-- IUT -->
+                        <div class="editorial-subcard rounded-lg p-4 space-y-1.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="text-sm font-bold text-slate-950 dark:text-white">IUT Le Havre — BUT Génie Électrique et Informatique Industrielle</h3>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cobalt-700 text-white shrink-0">Major De Promotion</span>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">Spécialité : Électricité et Maîtrise de l'Énergie</p>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                                <span>Sept. 2021 – Sept. 2024</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-200">Rang : 1 / 63</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloc Certifications & Langues -->
+                <div class="editorial-card rounded-xl p-6 sm:p-8 space-y-5">
+                    <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                        <span class="font-mono text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 uppercase tracking-wider">
+                            05 // ACCRÉDITATIONS &amp; LANGUES
+                        </span>
+                        <h2 class="text-xl font-bold tracking-tight text-slate-950 dark:text-white mt-1">
+                            Certifications &amp; Maîtrise Linguistique
+                        </h2>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="editorial-subcard rounded-lg p-3.5 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-bold text-slate-950 dark:text-white">TOEIC — 925 / 990</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">ETS • Anglais des affaires (Valide oct. 2025 – oct. 2027)</div>
+                            </div>
+                            <span class="font-mono text-xs font-semibold text-cobalt-700 dark:text-cobalt-400">B2/C1</span>
+                        </div>
+
+                        <div class="editorial-subcard rounded-lg p-3.5 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-bold text-slate-950 dark:text-white">Certification AutoCAD 2D</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">XXL Formation Rouen • Conception DAO électrique &amp; industrielle (Oct. 2022)</div>
+                            </div>
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">DAO</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="editorial-subcard rounded-lg p-3">
+                            <div class="text-xs font-bold text-slate-950 dark:text-white">Français</div>
+                            <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Langue natale / Bilingue</div>
+                        </div>
+                        <div class="editorial-subcard rounded-lg p-3">
+                            <div class="text-xs font-bold text-slate-950 dark:text-white">Anglais</div>
+                            <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Professionnel complet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 5 : RECOMMANDATIONS PROFESSIONNELLES & ACADÉMIQUES
+             ===================================================================== -->
+        <section id="recommandations" aria-labelledby="recommendations-heading" class="space-y-6">
+            <div class="editorial-card rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="space-y-1.5">
+                    <div class="font-mono text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 uppercase tracking-wider">
+                        06 // RÉFÉRENCES &amp; TÉMOIGNAGES TERRAIN
+                    </div>
+                    <h2 id="recommendations-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+                        Recommandations
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                        Retours d'expérience de responsables d'affaires, maîtres d'apprentissage et encadrants industriels.
+                    </p>
+                </div>
+                <div id="recommendations-count" class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                    3 RÉFÉRENCES
+                </div>
+            </div>
+
+            <!-- Grille des Recommandations -->
+            <div id="recommendations-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Généré dynamiquement en JavaScript -->
+            </div>
+        </section>
+
+        <!-- PIED DE PAGE ÉDITORIAL -->
+        <footer class="editorial-card rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <div class="text-sm font-bold text-slate-950 dark:text-white">Alexis TABESSE — Ingénieur Projets, Énergie &amp; Systèmes</div>
+                <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                    Rouen, Normandie • Eiffage Énergie Systèmes • Arts et Métiers ParisTech
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="https://www.linkedin.com/in/alexis-tabesse-33844022a/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-mono font-medium text-slate-800 dark:text-slate-200 hover:border-cobalt-700 dark:hover:border-cobalt-500 transition-colors">
+                    LinkedIn ↗
+                </a>
+                <button type="button" onclick="window.print()" class="no-print px-3.5 py-2 rounded-lg bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-mono font-medium hover:opacity-90 transition-opacity">
+                    Imprimer / PDF
+                </button>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- =====================================================================
+         MODALE TECHNIQUE À 4 VOLETS (MISE EN PAGE SCINDÉE IMAGES / TEXTE)
+         ===================================================================== -->
+    <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/65 backdrop-blur-xs">
+        <div class="editorial-card rounded-xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- En-tête Modale -->
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4 bg-slate-50 dark:bg-slate-900/90 shrink-0">
+                <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="modal-project-code" class="font-mono text-[11px] font-semibold text-cobalt-700 dark:text-cobalt-400">DOSSIER // 01</span>
+                        <span class="text-slate-300 dark:text-slate-700">•</span>
+                        <span id="modal-project-period" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Juin – Sept. 2025</span>
+                    </div>
+                    <h3 id="modal-project-title" class="text-lg sm:text-xl font-bold text-slate-950 dark:text-white leading-snug">
+                        Titre du projet
+                    </h3>
+                    <p id="modal-project-org" class="text-xs font-medium text-slate-600 dark:text-slate-300">
+                        Organisation &amp; Lieu
+                    </p>
+                </div>
+
+                <button id="close-modal-btn" type="button" aria-label="Fermer la fenêtre" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M18 6L6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Corps de la Modale : Grille 2 Colonnes (Images à gauche / 4 Volets à droite) -->
+            <div class="p-6 overflow-y-auto flex-1">
+                <div id="modal-split-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Colonne Gauche : Galerie visuelle intégrale + zoom lightbox -->
+                    <div id="modal-gallery-wrapper" class="hidden lg:col-span-5 space-y-4"></div>
+
+                    <!-- Colonne Droite : 4 Volets Techniques -->
+                    <div id="modal-text-column" class="lg:col-span-7 space-y-4">
+                        <!-- Volet 01 : Problématique & Contexte -->
+                        <div class="editorial-subcard rounded-lg p-4 space-y-1.5">
+                            <div class="font-mono text-[11px] font-semibold text-cobalt-700 dark:text-cobalt-400">
+1. PROBLÉMATIQUE &amp; CONTEXTE OPÉRATIONNEL
+                            </div>
+                            <p id="modal-section-problem" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Volet 02 : Méthodologie & Outils -->
+                        <div class="editorial-subcard rounded-lg p-4 space-y-1.5">
+                            <div class="font-mono text-[11px] font-semibold text-cobalt-700 dark:text-cobalt-400">
+02. MÉTHODOLOGIE &amp; OUTILS DÉPLOYÉS
+                            </div>
+                            <p id="modal-section-method" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Volet 03 : Résultats & Impact -->
+                        <div class="editorial-subcard rounded-lg p-4 space-y-2.5 border-l-4 border-l-cobalt-700 dark:border-l-cobalt-500">
+                            <div class="font-mono text-[11px] font-semibold text-cobalt-700 dark:text-cobalt-400">
+03. RÉSULTATS &amp; IMPACT QUANTIFIÉ
+                            </div>
+                            <p id="modal-section-results" class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed"></p>
+                            <div id="modal-section-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1"></div>
+                        </div>
+
+                        <!-- Volet 04 : Compétences mobilisées -->
+                        <div class="editorial-subcard rounded-lg p-4 space-y-2.5">
+                            <div class="font-mono text-[11px] font-semibold text-cobalt-700 dark:text-cobalt-400">
+04. COMPÉTENCES MOBILISÉES (CLIQUER POUR FILTRER LA MATRICE)
+                            </div>
+                            <div id="modal-section-skills" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pied de la Modale : Navigation Projet Précédent / Suivant -->
+            <div class="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex items-center justify-between gap-3 shrink-0">
+                <button id="prev-project-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono font-medium text-slate-700 dark:text-slate-200 hover:border-cobalt-700 dark:hover:border-cobalt-500 transition-colors">
+                    <span>← Projet précédent</span>
+                </button>
+                <span class="hidden sm:inline font-mono text-[10px] text-slate-400">ESC pour fermer • ← / → pour naviguer</span>
+                <button id="next-project-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono font-medium text-slate-700 dark:text-slate-200 hover:border-cobalt-700 dark:hover:border-cobalt-500 transition-colors">
+                    <span>Projet suivant →</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LIGHTBOX PLEIN ÉCRAN (ZOOM VISUELS TECHNIQUES)
+         ===================================================================== -->
+    <div id="image-lightbox" role="dialog" aria-modal="true" aria-label="Aperçu plein écran" class="hidden fixed inset-0 z-[60] bg-slate-950/92 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-8 cursor-zoom-out">
+        <button id="close-lightbox-btn" type="button" aria-label="Fermer l'aperçu plein écran" class="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 rounded-lg border border-slate-700 bg-slate-900/90 text-slate-200 hover:text-white hover:border-slate-500 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <figure class="max-w-7xl max-h-[88vh] flex flex-col items-center justify-center gap-3 cursor-default" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[80vh] w-auto h-auto object-contain rounded-lg border border-slate-800 shadow-2xl">
+            <figcaption id="lightbox-caption" class="hidden font-mono text-xs text-slate-300 text-center bg-slate-900/90 px-4 py-2 rounded-md border border-slate-800"></figcaption>
+        </figure>
+    </div>
+
+    <!-- =====================================================================
+         LOGIQUE APPLICATIVE : MOTEUR TOPOGRAPHIQUE ANIMÉ + MATRICE + MODALES
+         ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* =====================================================================
+1. BASE DE DONNÉES STRUCTURÉE (PROFIL & DOSSIERS D'INGÉNIERIE ALEXIS TABESSE)
+               ===================================================================== */
+            const RADAR_AXES = [
+                { id: 'axis-vba',      label: 'Excel / VBA',          poleId: 'pole-data',     skillId: 'vba',                   baseValue: 79 },
+                { id: 'axis-fluides',  label: 'Méc. des fluides',     poleId: 'pole-meca',     skillId: 'mecanique-fluides',     baseValue: 70 },
+                { id: 'axis-meca',     label: 'Conception méca.',     poleId: 'pole-meca',     skillId: 'conception-meca',       baseValue: 70 },
+                { id: 'axis-energie',  label: 'Prod./Stock. énergie', poleId: 'pole-meca',     skillId: 'prod-stockage-energie', baseValue: 82 },
+                { id: 'axis-elec',     label: 'Syst. électriques',    poleId: 'pole-elec',     skillId: 'distrib-ht-bt',         baseValue: 86 },
+                { id: 'axis-chantier', label: 'Gestion de chantier',  poleId: 'pole-pilotage', skillId: 'suivi-chantier',        baseValue: 70 },
+                { id: 'axis-pilotage', label: 'Pilotage / Cost Mgmt', poleId: 'pole-pilotage', skillId: 'cost-management',       baseValue: 80 }
+            ];
+
+            const SKILL_POLES = [
+                {
+                    id: 'pole-pilotage',
+                    code: 'PÔLE 01',
+                    title: "Pilotage d'Affaires & Chantiers",
+                    subtitle: 'Maîtrise financière, ordonnancement, sécurité & exécution terrain',
+                    radarWeights: [85, 40, 30, 55, 80, 95, 100],
+                    skills: [
+                        {
+                            id: 'cost-management',
+                            name: 'Cost Management & Rentabilité',
+                            projects: ['proj-enedis', 'proj-novonordisk', 'proj-pv-lisieux'],
+                            radarWeights: [94, 58, 65, 82, 78, 92, 99],
+                            context: "Suivi budgétaire d'affaires électriques et photovoltaïques chez Eiffage Énergie Systèmes : contrôle des marges, redressement du coefficient de vente, analyse des écarts heures/matériel et optimisation de la rentabilité."
+                        },
+                        {
+                            id: 'suivi-chantier',
+                            name: 'Suivi & Préparation de chantier',
+                            projects: ['proj-enedis', 'proj-novonordisk', 'proj-pv-lisieux'],
+                            radarWeights: [86, 62, 72, 86, 85, 99, 94],
+                            context: "Planification des ressources humaines et matérielles, arrêtés et permissions de voirie, préparation des dossiers d'intervention et coordination quotidienne des équipes terrain."
+                        },
+                        {
+                            id: 'plan-prevention',
+                            name: 'Plan de prévention & HSE',
+                            projects: ['proj-novonordisk', 'proj-pv-lisieux'],
+                            radarWeights: [76, 60, 68, 82, 82, 98, 88],
+                            context: "Analyse des risques de co-activité sur sites industriels, pharmaceutiques (NNP6) et chantiers photovoltaïques, rédaction des plans de prévention et animation sécurité."
+                        },
+                        {
+                            id: 'gestion-achats',
+                            name: 'Gestion des achats & Supply Chain',
+                            projects: ['proj-pv-lisieux', 'proj-novonordisk', 'proj-formula', 'proj-cvrp-aco', 'proj-blockchain-bme'],
+                            radarWeights: [84, 60, 74, 76, 80, 88, 95],
+                            context: "Consultation des fournisseurs techniques, négociation des délais d'approvisionnement en matériel électrique critique et optimisation logistique des flux."
+                        },
+                        {
+                            id: 'dalux',
+                            name: 'Dalux & Contrôle Qualité',
+                            projects: ['proj-novonordisk', 'proj-pv-lisieux'],
+                            radarWeights: [82, 58, 70, 75, 80, 97, 90],
+                            context: "Exploitation terrain de la plateforme collaborative Dalux sur le chantier Novo Nordisk NNP6 : fiches d'autocontrôle qualité, suivi des non-conformités et levées de réserves."
+                        },
+                        {
+                            id: 'recherche-operationnelle',
+                            name: 'Recherche Opérationnelle & Ordonnancement',
+                            projects: ['proj-pv-lisieux', 'proj-cvrp-aco'],
+                            radarWeights: [92, 64, 72, 88, 78, 94, 96],
+                            context: "Modélisation combinatoire (Flow-Shop, Bin Packing, CVRP) pour réduire les délais de chantier photovoltaïque (-21 jours) et optimiser les tournées de distribution."
+                        }
+                    ]
+                },
+                {
+                    id: 'pole-elec',
+                    code: 'PÔLE 02',
+                    title: 'Génie Électrique & Distribution',
+                    subtitle: 'Distribution HT/BT, ATEX, faisceaux',
+                    radarWeights: [30, 60, 25, 90, 100, 20, 50],
+                    skills: [
+                        {
+                            id: 'distrib-ht-bt',
+                            name: 'Conception de systèmes électriques HT/BT',
+                            projects: ['proj-enedis', 'proj-novonordisk', 'proj-ekium-atex', 'proj-pv-lisieux'],
+                            radarWeights: [82, 70, 76, 90, 99, 90, 86],
+                            context: "Raccordements réseaux Enedis, cellules HTA DM2, bilans de puissance (transformateurs 400 kVA), variateurs bas harmoniques ABB ACS880 et dimensionnement de câbles NF C 15-100."
+                        },
+                        {
+                            id: 'atex-nfc15100',
+                            name: 'Normes ATEX, NF C 15-100 / 14-100 / 13-200',
+                            projects: ['proj-ekium-atex', 'proj-enedis', 'proj-novonordisk', 'proj-pv-lisieux'],
+                            radarWeights: [76, 74, 75, 86, 97, 86, 80],
+                            context: "Ingénierie électrique et/ou en atmosphère explosive, choix des câbles à gaine plomb et vérifications réglementaires des chutes de tension et courts-circuits."
+                        },
+                        {
+                            id: 'faisceaux-elec',
+                            name: 'Faisceaux & Architecture électrique',
+                            projects: ['proj-formula'],
+                            radarWeights: [80, 68, 86, 82, 97, 76, 78],
+                            context: "Conception intégrale de l'architecture électrique et des faisceaux du monoplace Formula Student Arts & Métiers, et routage de câblage industriel."
+                        },
+                        {
+                            id: 'automatisme-instrum',
+                            name: 'Automatisme & Instrumentation',
+                            projects: ['proj-ekium-atex'],
+                            radarWeights: [80, 76, 76, 84, 95, 84, 78],
+                            context: "Études EIA (Électricité, Instrumentation, Automatisme) chez Ekium : boucles de régulation, carnets de câbles, instrumentation ATEX et intégration de capteurs industriels."
+                        }
+                    ]
+                },
+                {
+                    id: 'pole-data',
+                    code: 'PÔLE 03',
+                    title: 'Data, Automatisation & Outils',
+                    subtitle: 'Développement VBA, Python, solveurs Excel & maîtrise statistique',
+                    radarWeights: [99, 76, 80, 82, 80, 86, 92],
+                    skills: [
+                        {
+                            id: 'vba',
+                            name: 'Excel / VBA & Automatisation',
+                            projects: ['proj-enedis', 'proj-fs01-meca', 'proj-composite-resa', 'proj-msp-orexa'],
+                            radarWeights: [99, 74, 82, 80, 78, 88, 95],
+                            context: "Conception d'un progiciel Excel/VBA de 12 feuilles (~500 lignes de code) chez Eiffage pour le pilotage d'affaires ENEDIS, et développement de solveurs scientifiques."
+                        },
+                        {
+                            id: 'python',
+                            name: 'Python & Métaheuristiques',
+                            projects: ['proj-formula', 'proj-cvrp-aco', 'proj-msp-orexa'],
+                            radarWeights: [94, 78, 84, 78, 84, 76, 84],
+                            context: "Développement d'algorithmes d'optimisation combinatoire (Colonies de Fourmis ACO, Split) sous NumPy/Matplotlib et scripts d'analyse de télémétrie."
+                        },
+                        {
+                            id: 'excel-avance',
+                            name: 'Modélisation Analytique & Solveurs Excel',
+                            projects: ['proj-enedis', 'proj-pv-lisieux', 'proj-msp-orexa', 'proj-fs01-meca', 'proj-pompe-cosa'],
+                            radarWeights: [98, 76, 84, 84, 78, 88, 94],
+                            context: "Modèles de chiffrage multi-critères, calculs de poutres composites asymétriques (Timoshenko), détermination 3D du centre de gravité et tableaux de bord de chantier."
+                        },
+                        {
+                            id: 'msp-statistiques',
+                            name: 'MSP, ANOVA & Capabilité Métrologique',
+                            projects: ['proj-msp-orexa'],
+                            radarWeights: [95, 68, 84, 70, 72, 82, 88],
+                            context: "Qualification de moyens de mesure (R&R par ANOVA à 1 et 2 facteurs, tests de Fisher-Snedecor) et pilotage de procédés par cartes Shewhart et EWMA."
+                        },
+                        {
+                            id: 'blockchain-iot',
+                            name: 'Blockchain & Traçabilité IoT / Digital Twin',
+                            projects: ['proj-blockchain-bme', 'proj-ekium-atex', 'proj-msp-orexa'],
+                            radarWeights: [85, 62, 70, 74, 76, 84, 90],
+                            context: "Architecture de registres distribués immuables couplés aux capteurs QR/NFC/RFID pour la traçabilité bout-en-bout des chaînes logistiques industrielles."
+                        }
+                    ]
+                },
+                {
+                    id: 'pole-meca',
+                    code: 'PÔLE 04',
+                    title: 'Mécanique, Fluides & Énergie',
+                    subtitle: 'Conception mécanique, CFD, matériaux & systèmes énergétiques',
+                    radarWeights: [82, 96, 97, 96, 84, 25, 25],
+                    skills: [
+                        {
+                            id: 'conception-meca',
+                            name: 'Conception mécanique & Matériaux',
+                            projects: ['proj-fs01-meca', 'proj-composite-resa', 'proj-fonderie-repi', 'proj-pompe-cosa'],
+                            radarWeights: [82, 84, 99, 82, 80, 74, 76],
+                            context: "Dimensionnement de liaisons au sol (porte-moyeux/moyeux FS.01), calcul et fabrication sous vide de stratifiés carbone UD, et moulage/coulée d'alliages AlSi7Mg."
+                        },
+                        {
+                            id: 'mecanique-fluides',
+                            name: 'Mécanique des fluides & CFD',
+                            projects: ['proj-pompe-cosa', 'proj-ekium-atex'],
+                            radarWeights: [80, 99, 92, 88, 76, 70, 72],
+                            context: "Dimensionnement hydraulique de turbomachines (diagramme de Cordier, triangles de vitesses) et simulation CFD 3D avec étude de convergence de maillage."
+                        },
+                        {
+                            id: 'prod-stockage-energie',
+                            name: "Production & Stockage d'énergie",
+                            projects: ['proj-pv-lisieux', 'proj-ekium-atex', 'proj-novonordisk'],
+                            radarWeights: [84, 86, 84, 99, 94, 88, 88],
+                            context: "Centrales photovoltaïques en ombrières (200 kWc, shelters onduleurs, injection HTA), récupération de chaleur fatale industrielle (20,3 MW) et systèmes énergétiques embarqués."
+                        },
+                        {
+                            id: 'autocad-2d',
+                            name: 'AutoCAD 2D',
+                            projects: ['proj-novonordisk', 'proj-ekium-atex'],
+                            radarWeights: [76, 72, 92, 82, 92, 84, 78],
+                            context: "Certifié AutoCAD 2D (XXL Formation Rouen) : production de schémas électriques unifilaires/multifilaires, carnets de câbles et plans d'implantation chez Ekium et Eiffage."
+                        },
+                        {
+                            id: '3DX',
+                            name: '3DEXPERIENCE',
+                            projects: ['proj-formula', 'proj-fs01-meca', 'proj-pompe-cosa', 'proj-fonderie-repi'],
+                            radarWeights: [74, 86, 97, 80, 80, 72, 72],
+                            context: "Modélisation 3D d'ensembles mécaniques, roues à aubes de pompe centrifuge, porte-moyeux et intégration des faisceaux dans le châssis Formula Student."
+                        },
+                    ]
+                }
+            ];
+
+            const PROJECTS_DATA = [
+                {
+                    id: 'proj-enedis',
+                    code: 'DOSSIER // 01',
+                    title: 'Marché de Branchements ENEDIS & Outil de Pilotage VBA',
+                    org: 'Eiffage Énergie Systèmes — Le Havre, Normandie',
+                    period: '2025',
+                    category: "Pilotage d'Affaires & Automatisation",
+                    image: 'images/enedisvu.jpeg',
+                    imageAlt: "Interface de l'outil de pilotage VBA pour le marché ENEDIS",
+                    images: [
+                        { src: 'images/enedisvu.jpeg', caption: "Préparation avant intervention" }, { src: 'images/coffret.jpeg', caption: "Raccordement d'un coffret d'éclairage publique" },{ src: 'images/fecamp.jpeg', caption: "Intervention via nacelle pour raccordement d'un particulier" }
+                    ],
+                    summary: "Optimisation opérationnelle et financière d'un marché pluriannuel de branchements électriques ENEDIS par la conception d'un progiciel automatisé sous Excel / VBA (12 feuilles, ~500 lignes).",
+                    skills: ['cost-management', 'suivi-chantier', 'distrib-ht-bt', 'atex-nfc15100', 'vba', 'excel-avance'],
+                    problem: "Le suivi d'un volume élevé de branchements électriques ENEDIS géré par une équipe de 3 collaborateurs générait une forte charge administrative (attachements manuels, arrêtés de voirie, planification des équipes) avec un coefficient de vente initialement dégradé.",
+                    method: "Analyse complète du flux opérationnel avec le responsable d'affaires et les conducteurs de travaux, puis développement d'une application métier structurée sous Excel / VBA (12 feuilles, ~500 lignes de code) intégrant planification, arrêtés/permissions de voirie et suivi hebdomadaire/mensuel/annuel de la charge et de la marge.",
+                    results: "Redressement du coefficient de vente au-dessus du seuil de rentabilité (> 1), fiabilisation immédiate des données financières et réduction drastique du temps de traitement administratif.",
+                    metrics: [
+                        { label: 'Architecture', value: '12 feuilles • 500 lignes' },
+                        { label: 'Rentabilité', value: 'Coeff. vente > 1' },
+                        { label: 'Automatisation', value: '-65 % temps suivi' }
+                    ]
+                },
+                {
+                    id: 'proj-novonordisk',
+                    code: 'DOSSIER // 02',
+                    title: 'Chantier Pharmaceutique & Pilotage d’Affaires Industrielles',
+                    org: 'Eiffage Énergie Systèmes — Centre-Val de Loire',
+                    period: '2026',
+                    category: 'Grands Projets & Exécution Terrain',
+                    image: 'images/NOVO.jpg',
+                    imageAlt: "Batiment Pharmaceutique 40 000m²",
+                    images: [
+                        { src: 'images/NOVO.jpg', caption: "Batiment Pharmaceutique 40 000m²" }
+                    ],
+                    summary: "Contribution au pilotage technique, qualité et financier sur le chantier pharmaceutique d'envergure 40 000m²",
+                    skills: ['cost-management', 'suivi-chantier', 'plan-prevention', 'gestion-achats', 'dalux', 'distrib-ht-bt', 'atex-nfc15100'],
+                    problem: "Les environnements pharmaceutiques et industriels exigeants imposent une traçabilité qualité sans faille, le respect strict des exigences HSE (plans de prévention) et une coordination serrée des approvisionnements et sous-traitants.",
+                    method: "Déploiement quotidien de Dalux pour le suivi des contrôles qualité et levées de réserves sur site, élaboration des plans de prévention, consultation fournisseurs et pilotage des achats et tableaux de bord sous Excel.",
+                    results: "Exécution conforme aux standards pharmaceutiques, fluidification des interfaces entre bureaux d'études, achats et équipes terrain, et montée en responsabilité autonome sur le suivi d'affaires à Rouen.",
+                    metrics: [
+                        { label: 'Site Industriel', value: 'Novo Nordisk NNP6' },
+                        { label: 'Outil Terrain', value: 'Dalux & HSE' },
+                        { label: 'Rôle', value: 'Ass. Resp. Affaires' }
+                    ]
+                },
+                {
+                    id: 'proj-formula',
+                    code: 'DOSSIER // 03',
+                    title: 'Direction du Département Génie Électrique — Formula Student',
+                    org: 'Formula Student Arts & Métiers, Lille',
+                    period: 'Sept. 2024 – Avr. 2026',
+                    category: 'Architecture Électrique & Leadership',
+                    image: 'images/formation.png',
+                    imageAlt: "Interface de l'outil de pilotage VBA pour le marché ENEDIS",
+                    images: [
+                        { src: 'images/formation.png', caption: "Formation des nouveaux membres aux systèmes électriques embarqués" }, { src: 'images/fsenlair.png', caption: "Mesure du centre de gravité de l'ensemble : chassîs, moteur et pilote" }
+                    ],
+                    summary: "Pilotage d'une équipe étudiante d'ingénierie sur 20 mois pour la conception, l'intégration et la validation de l'ensemble des systèmes électriques d'un monoplace de compétition.",
+                    skills: ['gestion-achats', 'faisceaux-elec', 'stm32-pic', 'python', '3DX'],
+                    problem: "Concevoir et intégrer un système électrique complet, léger et fiable dans un châssis de monoplace soumis aux contraintes vibratoires, thermiques et réglementaires strictes de la compétition Formula Student.",
+                    method: "Structuration de la feuille de route technique et budgétaire du pôle, conception des schémas de distribution d'énergie et faisceaux, intégration 3D sous 3DEXPERIENCE et validation sur banc d'essais avec scripts Python/excel.",
+                    results: "Livraison complète de l'architecture électrique du véhicule dans le respect du planning compétition, montée en compétence collective de l'équipe et validation des tests de sécurité.",
+                    metrics: [
+                        { label: 'Mandat', value: '1 an 8 mois' },
+                        { label: 'Périmètre', value: '100 % Syst. Élec.' },
+                        { label: 'Outils', value: '3DX • Python' }
+                    ]
+                },
+                {
+                    id: 'proj-pv-lisieux',
+                    code: 'DOSSIER // 04',
+                    title: "Optimisation de la Planification d'un Chantier Photovoltaïque 200 kWc",
+                    org: 'Eiffage Énergie Systèmes — Lisieux, Normandie',
+                    period: '2026',
+                    category: 'Recherche Opérationnelle & Énergie Solaire',
+                    image: 'images/lisieux.png',
+                    imageAlt: "Interface de l'outil de pilotage VBA pour le marché ENEDIS",
+                    images: [
+                        { src: 'images/lisieux.png', caption: "Maquette BIM du projet" }, { src: 'images/formulation.png', caption: "Formulation du problème" }
+                    ],
+                    summary: "Modélisation combinatoire (Flow-Shop & Bin Packing) de 429 heures-homme de travaux pour l'installation de 5 ombrières photovoltaïques (466 panneaux, shelter 2 × 100 kWc, cellule HTA DM2).",
+                    skills: ['cost-management', 'suivi-chantier', 'plan-prevention', 'gestion-achats','recherche-operationnelle', 'distrib-ht-bt', 'atex-nfc15100', 'excel-avance', 'prod-stockage-energie'],
+                    problem: "Un séquencement naïf en série des 5 ombrières et du poste de livraison HTA conduisait à un délai d'exécution excessif (48,3 jours) et à de fortes fluctuations de charge des équipes terrain sur le site de Lisieux.",
+                    method: "Décomposition du chantier en macro-tâches (charpente, panneaux, cheminement AC/DC, raccordement HTA) et formulation d'un problème d'ordonnancement de type Flow-Shop avec contraintes de précédence et affectation par Bin Packing.",
+                    results: "Réduction du délai global de 48,3 à 27,3 jours ouvrés (-21 jours, soit -43,5 %) avec un lissage parfait de la charge main-d'œuvre (indice de déséquilibre Umax = 0 h).",
+                    metrics: [
+                        { label: 'Gain Planning', value: '-21 jours (-43,5 %)' },
+                        { label: 'Puissance', value: '200 kWc • 5 ombrières' },
+                        { label: 'Charge', value: '429 h • Umax = 0 h' }
+                    ]
+                },
+                {
+                    id: 'proj-ekium-atex',
+                    code: 'DOSSIER // 05',
+                    title: "Conception Électrique & Instrumentation d'une Boucle Chaleur Fatale ATEX",
+                    org: 'Ekium — Site Industriel, Normandie',
+                    period: '2023',
+                    category: 'Génie Électrique Industriel & ATEX',
+                    image: 'images/skid.jpg',
+                    imageAlt: "Interface de l'outil de pilotage VBA pour le marché ENEDIS",
+                    images: [
+                        { src: 'images/skid.jpg', caption: "Illustration du groupe moto-pompe ATEX" }, { src: 'images/synoptique.png', caption: "Synoptique électrique de l'installation" }, { src: 'images/npsh.png', caption: "Définition des besoins pour le dimensionnement électromécanique du projet" },  { src: 'images/thd.png', caption: "Étude harmonique en fonction de la fréquence pour vérifier l'adéquation à la norme" }
+                    ],
+                    summary: "Ingénierie électrique et instrumentation d'une installation de récupération de chaleur fatale (20,3 MW) intégrant 2 motopompes redondantes de 132 kW (690 V) en zone ATEX.",
+                    skills: ['distrib-ht-bt', 'atex-nfc15100', 'automatisme-instrum', 'blockchain-iot', 'mecanique-fluides', 'prod-stockage-energie', 'autocad-2d'],
+                    problem: "Assurer l'alimentation puissance et le contrôle-commande de deux motopompes de 132 kW en atmosphère explosive (ATEX Zone 2-3G IIB/IIC T4) sur 240 m tout en limitant la pollution harmonique sur le réseau.",
+                    method: "Sélection de variateurs bas harmoniques ABB ACS880, dimensionnement des câbles à gaine plomb selon la norme NF C 15-100, réalisation du bilan de puissance sur transformateur 400 kVA et rédaction des carnets de câbles sous AutoCAD.",
+                    results: "Conformité totale ATEX et NF C 15-100 avec un taux de distorsion harmonique maîtrisé (THDi = 4,73 % < 5 %) et 59 % de réserve de puissance disponible sur le transformateur.",
+                    metrics: [
+                        { label: 'Puissance', value: '2 × 132 kW (690 V)' },
+                        { label: 'Harmoniques', value: 'THDi = 4,73 % (< 5 %)' },
+                        { label: 'Réserve Transfo', value: '59 % sur 400 kVA' }
+                    ]
+                },
+                {
+                    id: 'proj-pompe-cosa',
+                    code: 'DOSSIER // 06',
+                    title: "Dimensionnement, Conception & Simulation CFD d'une Pompe Centrifuge",
+                    org: 'Arts et Métiers (ENSAM) — Lille',
+                    period: '2025',
+                    category: 'Mécanique des Fluides & Turbomachines',
+                    image: 'images/pompevu.png',
+                    imageAlt: "Interface de l'outil de pilotage VBA pour le marché ENEDIS",
+                    images: [
+                        { src: 'images/pompe1.png', caption: "Détermination du profil de la volute" }, { src: 'images/pompe3.png', caption: "Simulation CFD sous Simcenter STAR-CCM+" },{ src: 'images/pompe.png', caption: "Optimisation du maillage" },{ src: 'images/pompe2.png', caption: "Rendement et Delta P en fonction du débit massique" }
+                    ],
+                    summary: "Conception hydraulique complète et simulation numérique 3D (CFD) d'une pompe centrifuge industrielle dimensionnée pour un débit nominal de 25 m³/h et une HMT de 75 m.",
+                    skills: ['excel-avance', 'conception-meca', 'mecanique-fluides', '3DX'],
+                    problem: "Concevoir une roue centrifuge capable de fournir une hauteur manométrique totale de 75 m à 25 m³/h en minimisant les pertes hydrauliques, la recirculation et les risques de cavitation.",
+                    method: "Détermination de la vitesse de rotation optimale via le diagramme de Cordier (Λ = 5,31, Ω = 0,26, N = 4 210 tr/min), tracé analytique des triangles de vitesses, modélisation 3D sous 3DEXPERIENCE et simulation CFD sous Simcenter STAR-CCM+ avec étude de convergence de maillage.",
+                    results: "Validation de la courbe caractéristique H(Q) avec un rendement hydraulique théorique de 82 % et un rendement simulé atteignant 76 % au maximum (59 % au point de fonctionnement nominal), les gradients de pression et de vitesse sont uniformément répartis sur toute la périphérie de la roue, ce qui témoigne d'une sollicitation mécanique équilibrée et d'une transformation optimale de l'énergie sans points de surchauffe ou de turbulence localisée.",
+                    metrics: [
+                        { label: 'Point Nominal', value: '25 m³/h • HMT 75 m' },
+                        { label: 'Vitesse Cordier', value: '4 210 tr/min' },
+                        { label: 'Rendement', value: '82 % théo. / 76 % CFD' }
+                    ]
+                },
+                {
+                    id: 'proj-fs01-meca',
+                    code: 'DOSSIER // 07',
+                    title: 'Conception du Train Arrière & Dynamique du Véhicule (Formula Student FS.01)',
+                    org: 'Arts et Métiers (ENSAM) — Lille',
+                    period: '2025',
+                    category: 'Conception Mécanique & Dynamique',
+                    image: 'images/rb.png',
+                    imageAlt: "Interface de l'outil de pilotage VBA pour le marché ENEDIS",
+                    images: [
+                        { src: 'images/rb.png', caption: "Travail sous 3DX pour l'optimisation topologique" }, { src: 'images/efforts.png', caption: "Calcul des efforts sur le porte-moyeux" }, { src: 'images/rendu.jpeg', caption: "Rendu 3D d'un porte moyeux optimisé topologiquement" }
+                    ],
+                    summary: "Rédaction du cahier des charges fonctionnel des porte-moyeux/moyeux arrière et détermination expérimentale et analytique du centre de gravité 3D du monoplace FS.01.",
+                    skills: ['vba', 'excel-avance', 'conception-meca', '3DX'],
+                    problem: "Optimiser la masse non suspendue du train arrière sous fortes sollicitations dynamiques tout en connaissant avec précision la position 3D du centre de gravité pour le réglage des suspensions.",
+                    method: "Spécification des cas de charge (effort latéral 2 440 N, couple roue 463 N·m, déformation ≤ 0,2 mm) et développement d'un outil Excel de calcul barycentrique couplé aux pesées par essieu et par levage.",
+                    results: "Objectif d'allègement fixé à 15–25 % sur les porte-moyeux et détermination du centre de gravité 3D (masse totale 253,72 kg) avec un écart inférieur à 5 % par rapport au modèle CAO complet.",
+                    metrics: [
+                        { label: 'Sollicitations', value: '2 440 N • 463 N·m' },
+                        { label: 'Procédé de Fab. envisagé', value: 'Fabrication additive' },
+                        { label: 'Allègement Cible', value: '15 à 25 %' }
+                    ]
+                },
+                {
+                    id: 'proj-composite-resa',
+                    code: 'DOSSIER // 08',
+                    title: "Conception, Fabrication et Essais d'un Stratifié Composite Carbone",
+                    org: 'Arts et Métiers (ENSAM) — Lille',
+                    period: '2025',
+                    category: 'Matériaux Composites & Calcul de Structures',
+                    image: 'images/stratifie.png',
+                    imageAlt: "Interface de l'outil de pilotage VBA pour le marché ENEDIS",
+                    images: [
+                        { src: 'images/stratifie.png', caption: "Observation du stratifié en flexion" }, { src: 'images/composite.png', caption: "Procédé de mise sous vide pour cuisson du stratifié" }, { src: 'images/ultrasons.png', caption: "Imagerie ultra-sonore de l’éprouvette" }, { src: 'images/flexion.png', caption: "Résultats des essais de flexion" }
+                    ],
+                    summary: "Dimensionnement analytique (ligne neutre asymétrique, correction de Timoshenko), fabrication par drapage sous vide de 13 plis carbone UD et caractérisation mécanique et CND.",
+                    skills: ['vba', 'conception-meca'],
+                    problem: "Prédire le comportement en flexion trois points d'une poutre composite asymétrique en tenant compte du cisaillement transverse, puis valider expérimentalement la qualité de mise en œuvre.",
+                    method: "Programmation d'un solveur numérique sous Excel intégrant la théorie de Timoshenko, drapage sous vide de 13 couches de carbone unidirectionnel, contrôle non destructif (CND) par ultrasons et essais de rupture.",
+                    results: "Validation d'un taux volumique de fibres de 54,95 %, d'une raideur expérimentale de 1 075 N/mm et d'une contrainte de rupture en cisaillement interlaminaire de 41 MPa.",
+                    metrics: [
+                        { label: 'Stratifié', value: '13 plis • 54,95 % Vf' },
+                        { label: 'Raideur', value: '1 075 N/mm' },
+                        { label: 'Cisaillement', value: 'τ = 41 MPa' }
+                    ]
+                },
+                {
+                    id: 'proj-fonderie-repi',
+                    code: 'DOSSIER // 9',
+                    title: "Fonderie & Dimensionnement d'un Système de Moulage au Sable",
+                    org: 'Arts et Métiers (ENSAM) — Lille',
+                    period: '2025',
+                    category: 'Procédés de Fabrication & Métallurgie',
+                    image: 'images/fonderie.png',
+                    imageAlt: "Interface de l'outil de pilotage VBA pour le marché ENEDIS",
+                    images: [
+                        { src: 'images/fonderie.png', caption: "Creuset à une température de 800 °C" }, { src: 'images/fonderie1.png', caption: "Remplissage et compactage dusable à l’aide du fouloir puis à la pilette" }, { src: 'images/fonderie2.png', caption: "Châssis inférieur nivelé" }, { src: 'images/fonderie3.png', caption: "Châssis supérieur" }, { src: 'images/fonderie4.png', caption: "Châssis inférieur" }, { src: 'images/fonderie5.png', caption: "Extérieur de la pièce avant parachèvement" },
+                    ],
+                    summary: "Dimensionnement thermique et hydraulique complet d'une grappe de coulée en source, fabrication du moule en sable à l'huile de lin et coulée d'un alliage AlSi7Mg à 800 °C.",
+                    skills: ['conception-meca', '3DX'],
+                    problem: "Éviter les défauts de retassure, d'oxydation et d'arrachement de sable lors de la coulée par gravité d'une pièce mécanique en alliage d'aluminium AlSi7Mg.",
+                    method: "Calcul du temps de remplissage optimal (TL = 4 s), dimensionnement de la masselotte par module de refroidissement (Ø ≥ 38,5 mm), confection des noyaux/empreintes au sable à l'huile de lin et coulée à 800 °C.",
+                    results: "Obtention d'une pièce saine sans retassure interne et quantification expérimentale précise du retrait linéaire de solidification à 1,49 %.",
+                    metrics: [
+                        { label: 'Alliage & T°', value: 'AlSi7Mg • 800 °C' },
+                        { label: 'Hydraulique', value: 'TL = 4 s • Ø ≥ 38,5 mm' },
+                        { label: 'Retrait Mesuré', value: '1,49 % linéaire' }
+                    ]
+                },
+                {
+                    id: 'proj-msp-orexa',
+                    code: 'DOSSIER // 10',
+                    title: 'Maîtrise Statistique des Processus & Capabilité Métrologique',
+                    org: 'Arts et Métiers (ENSAM) — Lille',
+                    period: '2025',
+                    category: 'Qualité Industrielle & Métrologie',
+                    image: 'images/msp1.png',
+                    imageAlt: "Interface de l'outil de pilotage VBA pour le marché ENEDIS",
+                    images: [
+                        { src: 'images/msp1.png', caption: "Métrologie & Analyse de la Variance" }, { src: 'images/msp2.png', caption: "Qualification statistique initiale" }, { src: 'images/msp3.png', caption: "Diagnostic multi-cartes Shewhart, EWMA et Écart-type" }, { src: 'images/msp4.png', caption: "Cartes simplifiées d'atelier Médiane & Étendue" }
+                    ],
+                    summary: "Qualification R&R d'un moyen de contrôle par ANOVA à 1 et 2 facteurs croisés et mise en place de cartes de contrôle Shewhart et EWMA sur une série de 100 pièces.",
+                    skills: ['vba', 'python', 'excel-avance', 'msp-statistiques', 'blockchain-iot'],
+                    problem: "S'assurer que la variabilité de l'instrument de mesure et des opérateurs n'altère pas la détection des dérives d'un procédé de fabrication en série.",
+                    method: "Réalisation d'une étude R&R avec tests d'hypothèses de Fisher-Snedecor (α = 0,05) sous Excel, suivie du déploiement de cartes de contrôle aux mesures (Moyenne/Écart-type, Médiane/Étendue) et EWMA (λ = 0,25).",
+                    results: "Validation statistique de la capabilité du système de mesure et détection précoce des déréglages de centrage et de dispersion sur l'échantillon de 100 pièces.",
+                    metrics: [
+                        { label: 'Métrologie', value: 'ANOVA R&R (α = 0,05)' },
+                        { label: 'Cartes MSP', value: 'Shewhart & EWMA (0,25)' },
+                        { label: 'Échantillon', value: '100 pièces qualifiées' }
+                    ]
+                },
+                {
+                    id: 'proj-cvrp-aco',
+                    code: 'DOSSIER // 11',
+                    title: 'Optimisation de Tournées de Véhicules (CVRP) par Colonies de Fourmis',
+                    org: 'Arts et Métiers (ENSAM) — Lille',
+                    period: '2025',
+                    category: 'Algorithmique Python & Logistique',
+                    image: 'images/fourmi.png',
+                    imageAlt: "Interface de l'outil de pilotage VBA pour le marché ENEDIS",
+                    images: [
+                        { src: 'images/fourmi.png', caption: "Solution CVRP" }, { src: 'images/logigramme.png', caption: "Diagramme de flux" }
+                    ],
+                    summary: "Développement en Python (NumPy, Matplotlib) d'un solveur métaheuristique par Colonies de Fourmis (ACO) comparant les approches Cluster-First et Route-First (Split).",
+                    skills: ['gestion-achats', 'recherche-operationnelle', 'python'],
+                    problem: "Résoudre efficacement le problème NP-difficile de tournées de véhicules avec contraintes de capacité (CVRP) sur une instance de référence de 76 nœuds (tai75a).",
+                    method: "Implémentation de la mise à jour des phéromones, de l'heuristique de visibilité et de l'algorithme de découpage optimal Split (programmation dynamique) pour comparer deux architectures de résolution.",
+                    results: "Convergence vers une solution de 12 tournées optimisées abaissant le coût de transport total à 1 958,6 sur l'instance de 76 clients.",
+                    metrics: [
+                        { label: 'Instance', value: '76 nœuds (tai75a)' },
+                        { label: 'Performance', value: 'Coût 1 958,6 (12 tours)' },
+                        { label: 'Stack', value: 'Python • NumPy • ACO' }
+                    ]
+                },
+                {
+                    id: 'proj-blockchain-bme',
+                    code: 'DOSSIER // 12',
+                    title: 'Architecture de Traçabilité Supply Chain par Blockchain & Jumeaux Numériques',
+                    org: 'Budapest University of Technology and Economics (BME)',
+                    period: '2026',
+                    category: 'Supply Chain 4.0 & Systèmes Distribués',
+                    image: 'images/supply.png',
+                    imageAlt: "Interface de l'outil de pilotage VBA pour le marché ENEDIS",
+                    images: [
+                        { src: 'images/supply.png', caption: "Schèma d'architecture de la Blockchain" }
+                    ],
+                    summary: "Conception d'une architecture de traçabilité bout-en-bout couplant registre distribué immuable (Blockchain) et capteurs physiques QR/NFC/RFID (Digital Twin).",
+                    skills: ['gestion-achats', 'blockchain-iot'],
+                    problem: "Les architectures ERP centralisées en silos ralentissent les investigations qualité et allongent les rappels de lots industriels ou pharmaceutiques à plusieurs semaines.",
+                    method: "Modélisation d'un registre distribué partagé entre fournisseurs, transporteurs et distributeurs, associé à une authentification physique par puces RFID/NFC et smart contracts d'alerte.",
+                    results: "Élimination des ruptures de traçabilité inter-acteurs, preuve infalsifiable d'origine et réduction théorique des délais de rappel ciblé de plusieurs semaines à quelques heures.",
+                    metrics: [
+                        { label: 'Délai Rappel', value: 'Semaines → Heures' },
+                        { label: 'Couche IoT', value: 'QR • NFC • RFID' },
+                        { label: 'Cadre', value: 'Semestre BME Budapest' }
+                    ]
+                }
+            ];
+
+            /* =====================================================================
+               DONNÉES DES RECOMMANDATIONS (TEXTE, NOM, TÉLÉPHONE & IMAGE OPTIONNELLE)
+               ===================================================================== */
+            const RECOMMENDATIONS_DATA = [
+                {
+                    id: 'rec-01',
+                    code: 'REC // 01',
+                    name: 'Samy BOUSSAD',
+                    role: "Responsable d'Affaires • Eiffage Énergie Systèmes",
+                    phone: '+33 6 48 55 80 18',
+                    image: '', // Ex: 'images/rec-cedric.jpg' (laisser vide '' pour masquer la photo)
+                    imageAlt: 'Portrait de Samy Boussad',
+                    text: "« Excellent stage. Alexis nous a donné satisfaction du début à la fin. Il a eu une facilité remarquable à s'adapter et à progresser sur les tâches qui lui ont été confiées. Sur le plan humain, il s'est vite intégré et s'est fait apprécié par l'ensemble du service. J'ai demandé à notre service RH de se rapproché de lui afin de lui proposer une place pour son prochain stage. »"
+                },
+                {
+                    id: 'rec-02',
+                    code: 'REC // 02',
+                    name: 'Pascal PAREIGE',
+                    role: 'Chercheur et Directeur du Département Génie Électrique',
+                    phone: 'Retraitée',
+                    image: '', // Ex: 'images/rec-nnp6.jpg'
+                    imageAlt: 'Portrait du référent IUT',
+                    text: "« Alexis TABESSE est un excellent étudiant assidu et intelligent qui possède un fort potentiel dans les matières scientifiques et techniques. L’expression orale et écrite sont de bonnes qualités. [...]. Ses capacités d'abstraction et de conceptualisation, sa rapidité de compréhension, lui permettent d'obtenir de très bons résultats quelle que soit la matière, le type d'évaluation (TP, DS) et ce quel que soit son binôme. L'ensemble des enseignants a constaté que son travail faisait l'objet d'une préparation détaillée et soignée. Les comptes rendus suivent un plan et finissent par une analyse des résultats. En SAÉ (Situation d’Apprentissage et d’Évaluation), cet étudiant, déjà mature, agit de façon autonome avec le sens du résultat et travaille avec précision et professionnalisme. Lors des travaux à faire en équipe c’est un leader naturel qui sait être à l'écoute des autres et qui travaille de manière efficace. [...] Actuellement il reste major de la promotion compte tenu de ses résultats»"
+                },
+            ];
+
+            /* =====================================================================
+2. ÉTAT DE L'INTERFACE & RÉFÉRENCES DOM
+               ===================================================================== */
+            let activeSkillId = null;
+            let activePoleId = null;
+            let currentModalProjectIndex = 0;
+
+            const polesContainer = document.getElementById('skills-poles-container');
+            const projectsGrid = document.getElementById('projects-grid');
+            const recommendationsGrid = document.getElementById('recommendations-grid');
+            const recommendationsCount = document.getElementById('recommendations-count');
+            const activeFilterBadge = document.getElementById('active-filter-badge');
+            const resetFilterBtn = document.getElementById('reset-filter-btn');
+            const filterContextBanner = document.getElementById('filter-context-banner');
+            const contextPoleLabel = document.getElementById('context-pole-label');
+            const contextSkillTitle = document.getElementById('context-skill-title');
+            const contextSkillDesc = document.getElementById('context-skill-desc');
+            const contextProjectLinks = document.getElementById('context-project-links');
+            const radarModeTag = document.getElementById('radar-mode-tag');
+
+            function findSkillById(skillId) {
+                for (const pole of SKILL_POLES) {
+                    const found = pole.skills.find(s => s.id === skillId);
+                    if (found) return { skill: found, pole };
+                }
+                return null;
+            }
+
+            function findPoleById(poleId) {
+                return SKILL_POLES.find(p => p.id === poleId) || null;
+            }
+
+            /* =====================================================================
+3. RENDU DYNAMIQUE DE LA MATRICE COMPÉTENCES & DU RADAR HEPTAGONAL SVG
+               ===================================================================== */
+            function renderSkillsPoles() {
+                polesContainer.innerHTML = SKILL_POLES.map(pole => {
+                    const isPoleSelected = activePoleId === pole.id;
+                    const poleBorderClass = isPoleSelected
+                        ? 'border-cobalt-700 dark:border-cobalt-500 ring-1 ring-cobalt-700/20'
+                        : '';
+
+                    const skillsButtonsHtml = pole.skills.map(skill => {
+                        const isSkillActive = activeSkillId === skill.id;
+                        const btnClasses = isSkillActive
+                            ? 'bg-cobalt-700 dark:bg-cobalt-600 text-white border-cobalt-700 dark:border-cobalt-500 shadow-xs'
+                            : 'bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-cobalt-600 dark:hover:border-cobalt-400 hover:text-cobalt-700 dark:hover:text-cobalt-300';
+
+                        return `
+                            <button
+                                type="button"
+                                data-skill-id="${skill.id}"
+                                class="skill-pill-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium transition-all cursor-pointer ${btnClasses}"
+                            >
+                                <span>${skill.name}</span>
+                                <span class="font-mono text-[10px] opacity-75">(${skill.projects.length})</span>
+                            </button>
+                        `;
+                    }).join('');
+
+                    return `
+                        <article class="editorial-card rounded-xl p-5 flex flex-col justify-between gap-4 ${poleBorderClass}">
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] font-semibold text-cobalt-700 dark:text-cobalt-400">${pole.code}</span>
+                                    <button
+                                        type="button"
+                                        data-pole-id="${pole.id}"
+                                        class="pole-select-btn font-mono text-[10px] px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-cobalt-700 dark:hover:text-cobalt-300 hover:border-cobalt-600 transition-colors"
+                                    >
+                                        ${isPoleSelected ? 'Pôle actif ✓' : 'Filtrer pôle'}
+                                    </button>
+                                </div>
+                                <h3 class="text-base font-bold text-slate-950 dark:text-white">${pole.title}</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">${pole.subtitle}</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                ${skillsButtonsHtml}
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                polesContainer.querySelectorAll('.skill-pill-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const sid = btn.getAttribute('data-skill-id');
+                        if (activeSkillId === sid) {
+                            activeSkillId = null;
+                            activePoleId = null;
+                        } else {
+                            activeSkillId = sid;
+                            const found = findSkillById(sid);
+                            activePoleId = found ? found.pole.id : null;
+                        }
+                        syncUI();
+                    });
+                });
+
+                polesContainer.querySelectorAll('.pole-select-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const pid = btn.getAttribute('data-pole-id');
+                        if (activePoleId === pid && !activeSkillId) {
+                            activePoleId = null;
+                        } else {
+                            activePoleId = pid;
+                            activeSkillId = null;
+                        }
+                        syncUI();
+                    });
+                });
+            }
+
+            function renderRadarChart() {
+                const gridGroup = document.getElementById('radar-grid');
+                const axesGroup = document.getElementById('radar-axes');
+                const polygonEl = document.getElementById('radar-polygon');
+                const nodesGroup = document.getElementById('radar-nodes');
+                const labelsGroup = document.getElementById('radar-labels');
+
+                const cx = 195;
+                const cy = 170;
+                const maxRadius = 96;
+                const totalAxes = RADAR_AXES.length;
+
+                let values = RADAR_AXES.map(a => a.baseValue);
+                if (activeSkillId) {
+                    const found = findSkillById(activeSkillId);
+                    if (found && found.skill.radarWeights) {
+                        values = found.skill.radarWeights;
+                    }
+                } else if (activePoleId) {
+                    const pole = findPoleById(activePoleId);
+                    if (pole && pole.radarWeights) {
+                        values = pole.radarWeights;
+                    }
+                }
+
+                const levels = [0.25, 0.5, 0.75, 1.0];
+                gridGroup.innerHTML = levels.map(ratio => {
+                    const pts = [];
+                    for (let i = 0; i < totalAxes; i++) {
+                        const angle = (Math.PI * 2 * i) / totalAxes - Math.PI / 2;
+                        const x = cx + Math.cos(angle) * maxRadius * ratio;
+                        const y = cy + Math.sin(angle) * maxRadius * ratio;
+                        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+                    }
+                    return `<polygon points="${pts.join(' ')}"></polygon>`;
+                }).join('');
+
+                axesGroup.innerHTML = RADAR_AXES.map((_, i) => {
+                    const angle = (Math.PI * 2 * i) / totalAxes - Math.PI / 2;
+                    const x = cx + Math.cos(angle) * maxRadius;
+                    const y = cy + Math.sin(angle) * maxRadius;
+                    return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"></line>`;
+                }).join('');
+
+                const polyPoints = [];
+                let nodesHtml = '';
+                let labelsHtml = '';
+
+                const isDark = document.documentElement.classList.contains('dark');
+                const strokeHex = isDark ? '#3B82F6' : '#1D4ED8';
+                const fillRgba = isDark ? 'rgba(59, 130, 246, 0.22)' : 'rgba(29, 78, 216, 0.15)';
+                polygonEl.setAttribute('stroke', strokeHex);
+                polygonEl.setAttribute('fill', fillRgba);
+
+                for (let i = 0; i < totalAxes; i++) {
+                    const axis = RADAR_AXES[i];
+                    const angle = (Math.PI * 2 * i) / totalAxes - Math.PI / 2;
+                    const norm = Math.max(0.15, Math.min(1, values[i] / 100));
+                    const px = cx + Math.cos(angle) * maxRadius * norm;
+                    const py = cy + Math.sin(angle) * maxRadius * norm;
+                    polyPoints.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+
+                    const isHighlightedAxis = (activeSkillId && activeSkillId === axis.skillId) || (!activeSkillId && activePoleId === axis.poleId);
+                    const nodeRadius = isHighlightedAxis ? 5.5 : 4;
+
+                    nodesHtml += `
+                        <circle
+                            cx="${px.toFixed(1)}"
+                            cy="${py.toFixed(1)}"
+                            r="${nodeRadius}"
+                            fill="${strokeHex}"
+                            stroke="${isDark ? '#111827' : '#FFFFFF'}"
+                            stroke-width="1.5"
+                            class="cursor-pointer radar-axis-trigger"
+                            data-skill-id="${axis.skillId}"
+                            data-pole-id="${axis.poleId}"
+                        >
+                            <title>${axis.label} : ${values[i]}/100 (Cliquer pour filtrer)</title>
+                        </circle>
+                    `;
+
+                    const labelRadius = maxRadius + 18;
+                    const lx = cx + Math.cos(angle) * labelRadius;
+                    const ly = cy + Math.sin(angle) * labelRadius;
+                    let textAnchor = 'middle';
+                    if (Math.cos(angle) > 0.2) textAnchor = 'start';
+                    else if (Math.cos(angle) < -0.2) textAnchor = 'end';
+
+                    const labelWeight = isHighlightedAxis ? 'font-weight="700"' : 'font-weight="500"';
+                    labelsHtml += `
+                        <text
+                            x="${lx.toFixed(1)}"
+                            y="${ly.toFixed(1)}"
+                            text-anchor="${textAnchor}"
+                            dominant-baseline="middle"
+                            ${labelWeight}
+                            class="cursor-pointer hover:fill-cobalt-700 dark:hover:fill-cobalt-400 radar-axis-trigger"
+                            data-skill-id="${axis.skillId}"
+                            data-pole-id="${axis.poleId}"
+                        >${axis.label}</text>
+                    `;
+                }
+
+                polygonEl.setAttribute('points', polyPoints.join(' '));
+                nodesGroup.innerHTML = nodesHtml;
+                labelsGroup.innerHTML = labelsHtml;
+
+                document.querySelectorAll('.radar-axis-trigger').forEach(el => {
+                    el.addEventListener('click', () => {
+                        const sid = el.getAttribute('data-skill-id');
+                        const pid = el.getAttribute('data-pole-id');
+                        if (activeSkillId === sid) {
+                            activeSkillId = null;
+                            activePoleId = null;
+                        } else {
+                            activeSkillId = sid;
+                            activePoleId = pid;
+                        }
+                        syncUI();
+                    });
+                });
+            }
+
+            /* =====================================================================
+4. RENDU DES ÉTUDES DE CAS & SYNCHRONISATION BIDIRECTIONNELLE
+               ===================================================================== */
+            function getMatchingProjectIds() {
+                if (activeSkillId) {
+                    const found = findSkillById(activeSkillId);
+                    return found ? found.skill.projects : [];
+                }
+                if (activePoleId) {
+                    const pole = findPoleById(activePoleId);
+                    if (!pole) return [];
+                    const set = new Set();
+                    pole.skills.forEach(s => s.projects.forEach(pid => set.add(pid)));
+                    return Array.from(set);
+                }
+                return PROJECTS_DATA.map(p => p.id);
+            }
+
+            function renderProjects() {
+                const matchingIds = getMatchingProjectIds();
+                const hasFilter = Boolean(activeSkillId || activePoleId);
+
+                projectsGrid.innerHTML = PROJECTS_DATA.map((project, idx) => {
+                    const isMatch = matchingIds.includes(project.id);
+                    const stateClasses = !hasFilter
+                        ? 'editorial-card-hover opacity-100'
+                        : isMatch
+                            ? 'border-cobalt-700 dark:border-cobalt-500 ring-1 ring-cobalt-700/20 opacity-100 shadow-sm'
+                            : 'opacity-40 hover:opacity-80';
+
+                    const tagsHtml = project.skills.map(sid => {
+                        const found = findSkillById(sid);
+                        if (!found) return '';
+                        const isTagSelected = activeSkillId === sid;
+                        const tagClasses = isTagSelected
+                            ? 'bg-cobalt-700 text-white border-cobalt-700'
+                            : 'bg-slate-50 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-cobalt-600 dark:hover:border-cobalt-400';
+
+                        return `
+                            <button
+                                type="button"
+                                data-tag-skill-id="${sid}"
+                                class="project-skill-tag font-mono text-[10px] px-2 py-1 rounded border transition-colors ${tagClasses}"
+                            >
+                                ${found.skill.name}
+                            </button>
+                        `;
+                    }).join('');
+
+                    const metricsHtml = project.metrics.map(m => `
+                        <div class="editorial-subcard rounded-md px-2.5 py-2">
+                            <div class="font-mono text-[10px] text-slate-400">${m.label}</div>
+                            <div class="font-mono text-xs font-semibold text-slate-900 dark:text-slate-100 mt-0.5">${m.value}</div>
+                        </div>
+                    `).join('');
+
+                    const imageHtml = project.image ? `
+                        <div class="-mx-6 -mt-6 mb-2 overflow-hidden rounded-t-xl border-b border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 aspect-video">
+                            <img 
+                                src="${project.image}" 
+                                alt="${project.imageAlt || project.title}" 
+                                loading="lazy"
+                                class="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
+                            >
+                        </div>
+                    ` : '';
+
+                    return `
+                        <article data-project-index="${idx}" class="project-card editorial-card rounded-xl p-6 flex flex-col justify-between gap-5 cursor-pointer overflow-hidden ${stateClasses}">
+                            <div class="space-y-3">
+                                ${imageHtml}
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-mono text-[11px] font-semibold text-cobalt-700 dark:text-cobalt-400">${project.code} • ${project.category}</span>
+                                    <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${project.period}</span>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-950 dark:text-white leading-snug group-hover:text-cobalt-700">
+                                        ${project.title}
+                                    </h3>
+                                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">${project.org}</p>
+                                </div>
+
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    ${project.summary}
+                                </p>
+
+                                <div class="grid grid-cols-3 gap-2 pt-1">
+                                    ${metricsHtml}
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${tagsHtml}
+                                </div>
+
+                                <div class="flex items-center justify-between pt-1">
+                                    <span class="font-mono text-[11px] text-slate-400">4 volets documentés</span>
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-cobalt-700 dark:text-cobalt-400">
+                                        <span>Ouvrir le dossier technique</span>
+                                        <span aria-hidden="true">→</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                projectsGrid.querySelectorAll('.project-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        if (e.target.closest('.project-skill-tag')) return;
+                        const idx = parseInt(card.getAttribute('data-project-index'), 10);
+                        openProjectModal(idx);
+                    });
+                });
+
+                projectsGrid.querySelectorAll('.project-skill-tag').forEach(tagBtn => {
+                    tagBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const sid = tagBtn.getAttribute('data-tag-skill-id');
+                        if (activeSkillId === sid) {
+                            activeSkillId = null;
+                            activePoleId = null;
+                        } else {
+                            activeSkillId = sid;
+                            const found = findSkillById(sid);
+                            activePoleId = found ? found.pole.id : null;
+                        }
+                        syncUI();
+                        document.getElementById('competences').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    });
+                });
+            }
+
+            /* =====================================================================
+               RENDU DES RECOMMANDATIONS (TEXTE, NOM, TÉLÉPHONE & IMAGE OPTIONNELLE)
+               ===================================================================== */
+            function renderRecommendations() {
+                if (!recommendationsGrid) return;
+
+                if (recommendationsCount) {
+                    const count = RECOMMENDATIONS_DATA.length;
+                    recommendationsCount.textContent = `${count} RÉFÉRENCE${count > 1 ? 'S' : ''}`;
+                }
+
+                recommendationsGrid.innerHTML = RECOMMENDATIONS_DATA.map(rec => {
+                    const telHref = rec.phone ? `tel:${rec.phone.replace(/\s+/g, '')}` : '';
+                    const imageHtml = rec.image ? `
+                        <div class="w-12 h-12 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shrink-0 cursor-zoom-in rec-image-trigger" data-lightbox-src="${rec.image}" data-lightbox-caption="${(rec.name + (rec.role ? ' — ' + rec.role : '')).replace(/"/g, '&quot;')}">
+                            <img
+                                src="${rec.image}"
+                                alt="${rec.imageAlt || rec.name}"
+                                loading="lazy"
+                                class="w-full h-full object-cover object-center"
+                                onerror="this.parentElement.classList.add('hidden')"
+                            >
+                        </div>
+                    ` : '';
+
+                    return `
+                        <article class="editorial-card editorial-card-hover rounded-xl p-6 flex flex-col justify-between gap-5">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[11px] font-semibold text-cobalt-700 dark:text-cobalt-400">${rec.code}</span>
+                                    <svg class="w-4 h-4 text-slate-300 dark:text-slate-700 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"></path>
+                                    </svg>
+                                </div>
+
+                                <blockquote class="border-l-2 border-cobalt-700 dark:border-cobalt-500 pl-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                    ${rec.text}
+                                </blockquote>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                                <div class="flex items-center gap-3">
+                                    ${imageHtml}
+                                    <div class="min-w-0">
+                                        <h3 class="text-sm font-bold text-slate-950 dark:text-white truncate">${rec.name}</h3>
+                                        ${rec.role ? `<p class="text-xs text-slate-500 dark:text-slate-400 truncate">${rec.role}</p>` : ''}
+                                    </div>
+                                </div>
+
+                                ${rec.phone ? `
+                                <div class="flex items-center justify-between gap-2">
+                                    <a href="${telHref}" class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-700 dark:text-slate-300 hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors">
+                                        <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                        </svg>
+                                        <span>${rec.phone}</span>
+                                    </a>
+                                    <button type="button" data-copy-phone="${rec.phone}" class="copy-phone-btn font-mono text-[10px] px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:border-cobalt-700 dark:hover:border-cobalt-500 transition-colors">
+                                        Copier
+                                    </button>
+                                </div>
+                                ` : ''}
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                recommendationsGrid.querySelectorAll('.rec-image-trigger').forEach(el => {
+                    el.addEventListener('click', () => {
+                        openLightbox(
+                            el.getAttribute('data-lightbox-src'),
+                            el.getAttribute('data-lightbox-caption')
+                        );
+                    });
+                });
+
+                recommendationsGrid.querySelectorAll('.copy-phone-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const phone = btn.getAttribute('data-copy-phone');
+                        const tempInput = document.createElement('textarea');
+                        tempInput.value = phone;
+                        tempInput.style.position = 'fixed';
+                        tempInput.style.opacity = '0';
+                        document.body.appendChild(tempInput);
+                        tempInput.select();
+                        try {
+                            document.execCommand('copy');
+                            showToast(`Numéro copié : ${phone}`);
+                        } catch (err) {
+                            showToast(`Téléphone : ${phone}`);
+                        }
+                        document.body.removeChild(tempInput);
+                    });
+                });
+            }
+
+            function syncUI() {
+                renderSkillsPoles();
+                renderRadarChart();
+                renderProjects();
+
+                const matchingIds = getMatchingProjectIds();
+                const count = matchingIds.length;
+                const totalProjects = PROJECTS_DATA.length;
+                if (activeSkillId) {
+                    const found = findSkillById(activeSkillId);
+                    activeFilterBadge.textContent = `Filtre : ${found.skill.name} (${count}/${totalProjects} projets)`;
+                    resetFilterBtn.classList.remove('hidden');
+                    radarModeTag.textContent = 'FOCUS COMPÉTENCE';
+
+                    contextPoleLabel.textContent = found.pole.title;
+                    contextSkillTitle.textContent = found.skill.name;
+                    contextSkillDesc.textContent = found.skill.context;
+                    contextProjectLinks.innerHTML = matchingIds.map(pid => {
+                        const pIdx = PROJECTS_DATA.findIndex(p => p.id === pid);
+                        const proj = PROJECTS_DATA[pIdx];
+                        return `
+                            <button type="button" data-open-modal-idx="${pIdx}" class="context-open-modal px-3 py-1.5 rounded-lg border border-cobalt-200 dark:border-cobalt-800 bg-cobalt-50 dark:bg-cobalt-950/70 text-cobalt-700 dark:text-cobalt-300 font-mono text-[11px] font-medium hover:bg-cobalt-100 dark:hover:bg-cobalt-900 transition-colors">
+                                ${proj.code} →
+                            </button>
+                        `;
+                    }).join('');
+                    filterContextBanner.classList.remove('hidden');
+
+                } else if (activePoleId) {
+                    const pole = findPoleById(activePoleId);
+                    activeFilterBadge.textContent = `Pôle : ${pole.title} (${count}/${totalProjects} projets)`;
+                    resetFilterBtn.classList.remove('hidden');
+                    radarModeTag.textContent = 'FOCUS PÔLE';
+
+                    contextPoleLabel.textContent = pole.code;
+                    contextSkillTitle.textContent = pole.title;
+                    contextSkillDesc.textContent = `${pole.subtitle} — ${pole.skills.length} compétences clés mobilisées sur ${count} étude(s) de cas.`;
+                    contextProjectLinks.innerHTML = matchingIds.map(pid => {
+                        const pIdx = PROJECTS_DATA.findIndex(p => p.id === pid);
+                        const proj = PROJECTS_DATA[pIdx];
+                        return `
+                            <button type="button" data-open-modal-idx="${pIdx}" class="context-open-modal px-3 py-1.5 rounded-lg border border-cobalt-200 dark:border-cobalt-800 bg-cobalt-50 dark:bg-cobalt-950/70 text-cobalt-700 dark:text-cobalt-300 font-mono text-[11px] font-medium hover:bg-cobalt-100 dark:hover:bg-cobalt-900 transition-colors">
+                                ${proj.code} →
+                            </button>
+                        `;
+                    }).join('');
+                    filterContextBanner.classList.remove('hidden');
+                } else {
+                    activeFilterBadge.textContent = `Vue globale (${totalProjects}/${totalProjects} projets)`;
+                    resetFilterBtn.classList.add('hidden');
+                    filterContextBanner.classList.add('hidden');
+                    radarModeTag.textContent = 'PROFIL GLOBAL';
+                }
+
+                document.querySelectorAll('.context-open-modal').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const idx = parseInt(btn.getAttribute('data-open-modal-idx'), 10);
+                        openProjectModal(idx);
+                    });
+                });
+            }
+
+            resetFilterBtn.addEventListener('click', () => {
+                activeSkillId = null;
+                activePoleId = null;
+                syncUI();
+            });
+
+            /* =====================================================================
+5. MODALE TECHNIQUE À 4 VOLETS, GALERIE INTÉGRALE & LIGHTBOX PLEIN ÉCRAN
+               ===================================================================== */
+            const projectModal = document.getElementById('project-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const prevProjectBtn = document.getElementById('prev-project-btn');
+            const nextProjectBtn = document.getElementById('next-project-btn');
+
+            const imageLightbox = document.getElementById('image-lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+
+            function openLightbox(src, caption) {
+                lightboxImg.src = src;
+                lightboxImg.alt = caption || 'Visuel technique plein écran';
+                if (caption) {
+                    lightboxCaption.textContent = caption;
+                    lightboxCaption.classList.remove('hidden');
+                } else {
+                    lightboxCaption.textContent = '';
+                    lightboxCaption.classList.add('hidden');
+                }
+                imageLightbox.classList.remove('hidden');
+            }
+
+            function closeLightbox() {
+                imageLightbox.classList.add('hidden');
+                lightboxImg.src = '';
+            }
+
+            closeLightboxBtn.addEventListener('click', closeLightbox);
+            imageLightbox.addEventListener('click', closeLightbox);
+
+            function openProjectModal(index) {
+                currentModalProjectIndex = (index + PROJECTS_DATA.length) % PROJECTS_DATA.length;
+                const proj = PROJECTS_DATA[currentModalProjectIndex];
+
+                document.getElementById('modal-project-code').textContent = `${proj.code} // ${proj.category.toUpperCase()}`;
+                document.getElementById('modal-project-period').textContent = proj.period;
+                document.getElementById('modal-project-title').textContent = proj.title;
+                document.getElementById('modal-project-org').textContent = proj.org;
+                document.getElementById('modal-section-problem').textContent = proj.problem;
+                document.getElementById('modal-section-method').textContent = proj.method;
+                document.getElementById('modal-section-results').textContent = proj.results;
+
+                const modalGalleryWrapper = document.getElementById('modal-gallery-wrapper');
+                const modalTextColumn = document.getElementById('modal-text-column');
+                const galleryItems = proj.images && proj.images.length > 0
+                    ? proj.images
+                    : (proj.image ? [{ src: proj.image, caption: proj.imageAlt || '' }] : []);
+
+                if (galleryItems.length > 0) {
+                    modalGalleryWrapper.innerHTML = galleryItems.map(item => `
+                        <figure class="rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 group">
+                            <div class="relative overflow-hidden">
+                                <img
+                                    src="${item.src}"
+                                    alt="${item.caption || proj.title}"
+                                    data-lightbox-src="${item.src}"
+                                    data-lightbox-caption="${(item.caption || '').replace(/"/g, '&quot;')}"
+                                    class="modal-lightbox-trigger w-full h-auto block cursor-zoom-in transition-transform duration-200 group-hover:scale-[1.005]"
+                                >
+                                <span class="pointer-events-none absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded bg-slate-950/75 text-white font-mono text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">
+                                    Cliquer pour agrandir ⤢
+                                </span>
+                            </div>
+                            ${item.caption ? `<figcaption class="px-3.5 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 font-mono text-[11px] text-slate-600 dark:text-slate-400">${item.caption}</figcaption>` : ''}
+                        </figure>
+                    `).join('');
+
+                    modalGalleryWrapper.querySelectorAll('.modal-lightbox-trigger').forEach(imgEl => {
+                        imgEl.addEventListener('click', () => {
+                            openLightbox(
+                                imgEl.getAttribute('data-lightbox-src'),
+                                imgEl.getAttribute('data-lightbox-caption')
+                            );
+                        });
+                    });
+
+                    modalGalleryWrapper.classList.remove('hidden');
+                    modalTextColumn.classList.remove('lg:col-span-12');
+                    modalTextColumn.classList.add('lg:col-span-7');
+                } else {
+                    modalGalleryWrapper.innerHTML = '';
+                    modalGalleryWrapper.classList.add('hidden');
+                    modalTextColumn.classList.remove('lg:col-span-7');
+                    modalTextColumn.classList.add('lg:col-span-12');
+                }
+
+                const modalSkillsEl = document.getElementById('modal-section-skills');
+                modalSkillsEl.innerHTML = proj.skills.map(sid => {
+                    const found = findSkillById(sid);
+                    if (!found) return '';
+                    return `
+                        <button type="button" data-modal-skill="${sid}" class="modal-skill-chip px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono text-slate-800 dark:text-slate-200 hover:border-cobalt-600 dark:hover:border-cobalt-400 hover:text-cobalt-700 dark:hover:text-cobalt-300 transition-colors">
+                            ${found.skill.name}
+                        </button>
+                    `;
+                }).join('');
+
+                modalSkillsEl.querySelectorAll('.modal-skill-chip').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const sid = btn.getAttribute('data-modal-skill');
+                        activeSkillId = sid;
+                        const found = findSkillById(sid);
+                        activePoleId = found ? found.pole.id : null;
+                        closeProjectModal();
+                        syncUI();
+                        document.getElementById('competences').scrollIntoView({ behavior: 'smooth' });
+                    });
+                });
+
+                const modalMetricsEl = document.getElementById('modal-section-metrics');
+                modalMetricsEl.innerHTML = proj.metrics.map(m => `
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md p-2.5">
+                        <div class="font-mono text-[10px] text-slate-400">${m.label}</div>
+                        <div class="font-mono text-xs font-bold text-slate-950 dark:text-white mt-0.5">${m.value}</div>
+                    </div>
+                `).join('');
+
+                projectModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeProjectModal() {
+                closeLightbox();
+                projectModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            closeModalBtn.addEventListener('click', closeProjectModal);
+            projectModal.addEventListener('click', (e) => {
+                if (e.target === projectModal) closeProjectModal();
+            });
+
+            prevProjectBtn.addEventListener('click', () => openProjectModal(currentModalProjectIndex - 1));
+            nextProjectBtn.addEventListener('click', () => openProjectModal(currentModalProjectIndex + 1));
+
+            document.addEventListener('keydown', (e) => {
+                if (!imageLightbox.classList.contains('hidden')) {
+                    if (e.key === 'Escape') {
+                        e.stopImmediatePropagation();
+                        closeLightbox();
+                    }
+                    return;
+                }
+                if (projectModal.classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeProjectModal();
+                else if (e.key === 'ArrowLeft') openProjectModal(currentModalProjectIndex - 1);
+                else if (e.key === 'ArrowRight') openProjectModal(currentModalProjectIndex + 1);
+            });
+
+            /* =====================================================================
+6. GESTION DU PORTRAIT STUDIO MONOCHROME (FALLBACK UNIQUEMENT)
+               ===================================================================== */
+            const portraitImg = document.getElementById('studio-portrait-img');
+            const portraitFallback = document.getElementById('portrait-fallback-panel');
+
+            if (portraitImg && portraitFallback) {
+                portraitImg.addEventListener('error', () => {
+                    portraitImg.classList.add('hidden');
+                    portraitFallback.classList.remove('hidden');
+                });
+
+                portraitImg.addEventListener('load', () => {
+                    portraitImg.classList.remove('hidden');
+                    portraitFallback.classList.add('hidden');
+                });
+            }
+
+            /* =====================================================================
+7. THÈME CLAIR/SOMBRE, COPIE PRESSE-PAPIERS, MENU MOBILE & TOAST
+               ===================================================================== */
+            let toastTimeout = null;
+            function showToast(message) {
+                const toast = document.getElementById('toast-notification');
+                const toastMsg = document.getElementById('toast-message');
+                toastMsg.textContent = message;
+                toast.classList.remove('translate-y-4', 'opacity-0', 'pointer-events-none');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('translate-y-4', 'opacity-0', 'pointer-events-none');
+                }, 2800);
+            }
+
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const iconSun = document.getElementById('icon-sun');
+            const iconMoon = document.getElementById('icon-moon');
+
+            function applyTheme(isDark) {
+                if (isDark) {
+                    document.documentElement.classList.add('dark');
+                    iconSun.classList.remove('hidden');
+                    iconMoon.classList.add('hidden');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    iconSun.classList.add('hidden');
+                    iconMoon.classList.remove('hidden');
+                }
+                renderRadarChart();
+            }
+
+            const savedTheme = localStorage.getItem('at-portfolio-theme');
+            if (savedTheme === 'dark') {
+                applyTheme(true);
+            } else {
+                applyTheme(false);
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                const nextIsDark = !document.documentElement.classList.contains('dark');
+                localStorage.setItem('at-portfolio-theme', nextIsDark ? 'dark' : 'light');
+                applyTheme(nextIsDark);
+            });
+
+            document.getElementById('print-cv-btn').addEventListener('click', () => window.print());
+
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            copyEmailBtn.addEventListener('click', () => {
+                const email = copyEmailBtn.getAttribute('data-email');
+                const tempInput = document.createElement('textarea');
+                tempInput.value = email;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(`Adresse copiée : ${email}`);
+                } catch (err) {
+                    showToast(`Contact : ${email}`);
+                }
+                document.body.removeChild(tempInput);
+            });
+
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            /* =====================================================================
+8. MOTEUR CARTOGRAPHIQUE ALPIN ANIMÉ (MARCHING SQUARES TEMPS RÉEL)
+               ===================================================================== */
+            function initTopographicEngine() {
+                const canvas = document.getElementById('topo-bg-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d', { alpha: true });
+                if (!ctx) return;
+
+                let width = window.innerWidth;
+                let height = window.innerHeight;
+                let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                const cols = 128;
+                const rows = 80;
+                const grid = new Float32Array(cols * rows);
+
+                const startTime = performance.now();
+                let currentScrollY = window.scrollY || 0;
+                let targetScrollY = currentScrollY;
+                let pointerX = 0;
+                let pointerY = 0;
+                let targetPointerX = 0;
+                let targetPointerY = 0;
+
+                const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                const labelAnchors = [
+                    { levelIdx: 4,  rx: 0.14, ry: 0.22, x: 0, y: 0, angle: 0, initialized: false },
+                    { levelIdx: 8,  rx: 0.86, ry: 0.24, x: 0, y: 0, angle: 0, initialized: false },
+                    { levelIdx: 12, rx: 0.16, ry: 0.78, x: 0, y: 0, angle: 0, initialized: false },
+                    { levelIdx: 16, rx: 0.84, ry: 0.76, x: 0, y: 0, angle: 0, initialized: false }
+                ];
+
+                function resizeCanvas() {
+                    width = window.innerWidth;
+                    height = window.innerHeight;
+                    dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    canvas.width = Math.round(width * dpr);
+                    canvas.height = Math.round(height * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas, { passive: true });
+                window.addEventListener('scroll', () => {
+                    targetScrollY = window.scrollY || 0;
+                }, { passive: true });
+                window.addEventListener('mousemove', (e) => {
+                    targetPointerX = (e.clientX / Math.max(1, width) - 0.5);
+                    targetPointerY = (e.clientY / Math.max(1, height) - 0.5);
+                }, { passive: true });
+
+                function hash2D(ix, iy) {
+                    const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
+                    return n - Math.floor(n);
+                }
+
+                function valueNoise(x, y) {
+                    const ix = Math.floor(x);
+                    const iy = Math.floor(y);
+                    const fx = x - ix;
+                    const fy = y - iy;
+
+                    const ux = fx * fx * fx * (fx * (fx * 6 - 15) + 10);
+                    const uy = fy * fy * fy * (fy * (fy * 6 - 15) + 10);
+
+                    const a = hash2D(ix, iy);
+                    const b = hash2D(ix + 1, iy);
+                    const c = hash2D(ix, iy + 1);
+                    const d = hash2D(ix + 1, iy + 1);
+
+                    return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+                }
+
+                function alpineElevation(nx, ny, t) {
+                    const driftX = t * 0.022 + pointerX * 0.035;
+                    const driftY = t * 0.014 + currentScrollY * 0.00025 + pointerY * 0.035;
+                    const phase = t * 0.05;
+
+                    const sx = nx + driftX;
+                    const sy = ny + driftY;
+
+                    const warpX = valueNoise(sx * 2.1 + 1.7 + Math.cos(phase) * 0.35, sy * 2.1 + 9.2 + Math.sin(phase) * 0.35) - 0.5;
+                    const warpY = valueNoise(sx * 2.1 + 8.3 - Math.sin(phase) * 0.35, sy * 2.1 + 2.8 + Math.cos(phase) * 0.35) - 0.5;
+
+                    const px = sx * 2.55 + warpX * 1.15;
+                    const py = sy * 2.55 + warpY * 1.15;
+
+                    let amp = 0.55;
+                    let freq = 1.0;
+                    let sum = 0.0;
+                    let weight = 1.0;
+
+                    for (let o = 0; o < 4; o++) {
+                        let n = valueNoise(px * freq + o * 3.1 + phase * 0.25, py * freq + o * 1.7 - phase * 0.2);
+                        n = 1.0 - Math.abs(n * 2.0 - 1.0);
+                        n = n * n * weight;
+                        weight = Math.max(0.2, Math.min(1.0, n * 1.8));
+                        sum += n * amp;
+                        freq *= 2.05;
+                        amp *= 0.48;
+                    }
+
+                    const ridge = Math.sin((sx * 1.8 - sy * 1.3 + warpX * 0.6) * Math.PI) * 0.16;
+                    return sum + ridge;
+                }
+
+                function interp(v1, v2, level) {
+                    const denom = v2 - v1;
+                    if (Math.abs(denom) < 1e-6) return 0.5;
+                    return Math.max(0, Math.min(1, (level - v1) / denom));
+                }
+
+                function addSegment(x1, y1, x2, y2, anchorTracker) {
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+
+                    if (anchorTracker) {
+                        const mx = (x1 + x2) * 0.5;
+                        const my = (y1 + y2) * 0.5;
+                        const d = Math.hypot(mx - anchorTracker.targetX, my - anchorTracker.targetY);
+                        if (d < anchorTracker.candidate.dist) {
+                            let angle = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
+                            if (angle > 90) angle -= 180;
+                            if (angle < -90) angle += 180;
+                            anchorTracker.candidate.dist = d;
+                            anchorTracker.candidate.x = mx;
+                            anchorTracker.candidate.y = my;
+                            anchorTracker.candidate.angle = angle;
+                            anchorTracker.candidate.found = true;
+                        }
+                    }
+                }
+
+                function traceLevel(level, dx, dy, anchorTracker) {
+                    for (let j = 0; j < rows - 1; j++) {
+                        const rowOffset = j * cols;
+                        const nextRowOffset = (j + 1) * cols;
+                        const y0 = j * dy;
+
+                        for (let i = 0; i < cols - 1; i++) {
+                            const v0 = grid[rowOffset + i];
+                            const v1 = grid[rowOffset + i + 1];
+                            const v2 = grid[nextRowOffset + i + 1];
+                            const v3 = grid[nextRowOffset + i];
+
+                            let stateIdx = 0;
+                            if (v0 >= level) stateIdx |= 1;
+                            if (v1 >= level) stateIdx |= 2;
+                            if (v2 >= level) stateIdx |= 4;
+                            if (v3 >= level) stateIdx |= 8;
+
+                            if (stateIdx === 0 || stateIdx === 15) continue;
+
+                            const x0 = i * dx;
+                            const topX = x0 + interp(v0, v1, level) * dx;
+                            const topY = y0;
+                            const rightX = x0 + dx;
+                            const rightY = y0 + interp(v1, v2, level) * dy;
+                            const bottomX = x0 + interp(v3, v2, level) * dx;
+                            const bottomY = y0 + dy;
+                            const leftX = x0;
+                            const leftY = y0 + interp(v0, v3, level) * dy;
+
+                            switch (stateIdx) {
+                                case 1:
+                                case 14:
+                                    addSegment(leftX, leftY, topX, topY, anchorTracker);
+                                    break;
+                                case 2:
+                                case 13:
+                                    addSegment(topX, topY, rightX, rightY, anchorTracker);
+                                    break;
+                                case 3:
+                                case 12:
+                                    addSegment(leftX, leftY, rightX, rightY, anchorTracker);
+                                    break;
+                                case 4:
+                                case 11:
+                                    addSegment(rightX, rightY, bottomX, bottomY, anchorTracker);
+                                    break;
+                                case 5:
+                                    addSegment(leftX, leftY, topX, topY, anchorTracker);
+                                    addSegment(rightX, rightY, bottomX, bottomY, anchorTracker);
+                                    break;
+                                case 6:
+                                case 9:
+                                    addSegment(topX, topY, bottomX, bottomY, anchorTracker);
+                                    break;
+                                case 7:
+                                case 8:
+                                    addSegment(leftX, leftY, bottomX, bottomY, anchorTracker);
+                                    break;
+                                case 10:
+                                    addSegment(topX, topY, rightX, rightY, anchorTracker);
+                                    addSegment(leftX, leftY, bottomX, bottomY, anchorTracker);
+                                    break;
+                            }
+                        }
+                    }
+                }
+
+                function renderFrame(now) {
+                    if (!document.hidden) {
+                        currentScrollY += (targetScrollY - currentScrollY) * 0.08;
+                        pointerX += (targetPointerX - pointerX) * 0.06;
+                        pointerY += (targetPointerY - pointerY) * 0.06;
+
+                        const elapsed = prefersReducedMotion ? 0 : (now - startTime) * 0.001;
+
+                        const styles = getComputedStyle(document.documentElement);
+                        const minorColor = styles.getPropertyValue('--topo-minor').trim() || '#E2E8F0';
+                        const majorColor = styles.getPropertyValue('--topo-major').trim() || '#CBD5E1';
+                        const labelColor = styles.getPropertyValue('--topo-label').trim() || '#94A3B8';
+                        const bgColor = styles.getPropertyValue('--bg-page').trim() || '#FFFFFF';
+
+                        const aspect = width / Math.max(1, height);
+                        for (let j = 0; j < rows; j++) {
+                            const ny = j / (rows - 1);
+                            for (let i = 0; i < cols; i++) {
+                                const nx = (i / (cols - 1)) * aspect;
+                                grid[j * cols + i] = alpineElevation(nx, ny, elapsed);
+                            }
+                        }
+
+                        ctx.clearRect(0, 0, width, height);
+
+                        const dx = width / (cols - 1);
+                        const dy = height / (rows - 1);
+                        const minVal = 0.06;
+                        const maxVal = 1.14;
+                        const numLevels = 18;
+
+                        const bestCandidates = labelAnchors.map(a => ({
+                            dist: Infinity,
+                            x: a.rx * width,
+                            y: a.ry * height,
+                            angle: 0,
+                            found: false
+                        }));
+
+                        ctx.beginPath();
+                        ctx.strokeStyle = minorColor;
+                        ctx.lineWidth = 0.8;
+                        ctx.lineCap = 'round';
+                        ctx.lineJoin = 'round';
+
+                        for (let l = 1; l < numLevels; l++) {
+                            if (l % 4 === 0) continue;
+                            const level = minVal + (l / numLevels) * (maxVal - minVal);
+                            traceLevel(level, dx, dy, null);
+                        }
+                        ctx.stroke();
+
+                        ctx.beginPath();
+                        ctx.strokeStyle = majorColor;
+                        ctx.lineWidth = 1.3;
+                        ctx.lineCap = 'round';
+                        ctx.lineJoin = 'round';
+
+                        for (let anchorIdx = 0; anchorIdx < labelAnchors.length; anchorIdx++) {
+                            const l = labelAnchors[anchorIdx].levelIdx;
+                            const level = minVal + (l / numLevels) * (maxVal - minVal);
+                            traceLevel(level, dx, dy, {
+                                targetX: labelAnchors[anchorIdx].rx * width,
+                                targetY: labelAnchors[anchorIdx].ry * height,
+                                candidate: bestCandidates[anchorIdx]
+                            });
+                        }
+                        ctx.stroke();
+
+                        ctx.font = '500 8.5px "JetBrains Mono", monospace';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.lineWidth = 3.5;
+                        ctx.strokeStyle = bgColor;
+                        ctx.fillStyle = labelColor;
+
+                        for (let idx = 0; idx < labelAnchors.length; idx++) {
+                            const anchor = labelAnchors[idx];
+                            const cand = bestCandidates[idx];
+                            if (!cand.found) continue;
+
+                            const jumpDist = Math.hypot(cand.x - anchor.x, cand.y - anchor.y);
+                            if (!anchor.initialized || jumpDist > 110) {
+                                anchor.x = cand.x;
+                                anchor.y = cand.y;
+                                anchor.angle = cand.angle;
+                                anchor.initialized = true;
+                            } else {
+                                anchor.x += (cand.x - anchor.x) * 0.16;
+                                anchor.y += (cand.y - anchor.y) * 0.16;
+                                let diff = cand.angle - anchor.angle;
+                                if (diff > 90) diff -= 180;
+                                if (diff < -90) angle += 180;
+                                anchor.angle += diff * 0.16;
+                            }
+
+                            const elevationMeters = Math.round(1150 + (anchor.levelIdx / numLevels) * 1450);
+                            ctx.save();
+                            ctx.translate(anchor.x, anchor.y);
+                            ctx.rotate((anchor.angle * Math.PI) / 180);
+                            ctx.strokeText(String(elevationMeters), 0, 0);
+                            ctx.fillText(String(elevationMeters), 0, 0);
+                            ctx.restore();
+                        }
+                    }
+
+                    if (!prefersReducedMotion) {
+                        requestAnimationFrame(renderFrame);
+                    }
+                }
+
+                requestAnimationFrame(renderFrame);
+            }
+
+            // Initialisation complète
+            initTopographicEngine();
+            renderRecommendations();
+            syncUI();
+        });
+    </script>
+</body>
+</html>
