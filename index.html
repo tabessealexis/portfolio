@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alexis TABESSE — Ingénieur Généraliste &amp; Énergie | Portfolio Technique</title>
+    <meta name="color-scheme" content="light dark">
     <meta name="description" content="Portfolio d'ingénieur d'Alexis TABESSE — Assistant responsable d'affaires chez Eiffage Énergie Systèmes, élève-ingénieur Arts et Métiers (Top 3,5 %).">
 
     <!-- Typographies éditoriales & techniques : Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -19,20 +20,20 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'Inter', 'system-ui', 'sans-serif'],
+                        mono: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'Inter', 'system-ui', 'sans-serif'],
                     },
                     colors: {
                         cobalt: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
+                            50: '#eef6ff',
+                            100: '#d6e9ff',
+                            200: '#b3d7ff',
+                            300: '#7cb8ff',
+                            500: '#2997FF',
+                            600: '#0077ed',
+                            700: '#0071E3',
+                            800: '#0066cc',
+                            900: '#004a99', 950: '#00264d',
                         }
                     }
                 }
@@ -40,167 +41,146 @@
         };
     </script>
 
-    <style>
-        /* Design Tokens inspirés de Dieter Rams & Linear (Grille Suisse) */
-        :root {
-            --bg-page: #FFFFFF;
-            --bg-surface: #FFFFFF;
-            --bg-surface-muted: #F8FAFC;
-            --border-subtle: #E2E8F0;
-            --border-strong: #CBD5E1;
-            --text-primary: #0F172A;
-            --text-secondary: #475569;
-            --accent: #1D4ED8;
-            --topo-minor: #E2E8F0;
-            --topo-major: #CBD5E1;
-            --topo-label: #94A3B8;
-        }
+<meta name="theme-color" content="#f5f5f7">
 
-        html.dark {
-            --bg-page: #0B0F17;
-            --bg-surface: #111827;
-            --bg-surface-muted: #161F30;
-            --border-subtle: #1E293B;
-            --border-strong: #334155;
-            --text-primary: #F8FAFC;
-            --text-secondary: #94A3B8;
-            --accent: #3B82F6;
-            --topo-minor: #162032;
-            --topo-major: #23334D;
-            --topo-label: #475569;
-        }
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--sub:#f5f5f7;--line:rgba(0,0,0,.08);--t1:#1d1d1f;--t2:#6e6e73;--blue:#0071e3;--ease:cubic-bezier(.2,.8,.2,1)}
+html.dark{--bg:#000;--card:#1c1c1e;--sub:#2c2c2e;--line:rgba(255,255,255,.12);--t1:#f5f5f7;--t2:#a1a1a6;--blue:#2997ff}
+html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--t1);margin:0;font-feature-settings:"ss01","cv11";letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+.font-mono{font-variant-numeric:tabular-nums}
+html body .font-bold{font-weight:600}
+html body h1,html body h2,html body h3{letter-spacing:-.022em}
+html:not(.dark) body .text-slate-950{color:var(--t1)}
+html:not(.dark) body .text-slate-600,html:not(.dark) body .text-slate-500{color:var(--t2)}
 
-        body {
-            background-color: var(--bg-page);
-            color: var(--text-primary);
-            margin: 0;
-            padding: 0;
-        }
+/* Navigation verre dépoli */
+.nav{position:sticky;top:0;z-index:30;background:rgba(245,245,247,.72);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--line)}
+html.dark .nav{background:rgba(0,0,0,.7)}
+.nav-in{max-width:1120px;margin:0 auto;height:52px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-brand{font-weight:600;font-size:15px;color:var(--t1);text-decoration:none}
+.nav-links a{font-size:12px;color:var(--t2);text-decoration:none;padding:8px 10px;transition:color .2s}
+.nav-links a:hover{color:var(--t1)}
+.icon-btn{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--sub);color:var(--t1);border:0;cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.icon-btn:hover{transform:scale(1.08)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:980px;font-size:15px;font-weight:500;border:0;cursor:pointer;text-decoration:none;transition:transform .25s var(--ease),background .2s,box-shadow .25s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#0077ed;box-shadow:0 8px 24px -6px rgba(0,113,227,.55)}
+.btn-ghost{background:var(--card);color:var(--t1);box-shadow:inset 0 0 0 1px var(--line)}.btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+.btn-link{color:var(--blue);background:none;padding:12px 8px}.btn-link:hover{text-decoration:underline}
 
-        /* Surfaces éditoriales opaques au-dessus du relief topographique */
-        .editorial-card {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            transition: border-color 0.2s ease, transform 0.2s ease, opacity 0.25s ease, box-shadow 0.2s ease;
-        }
+/* Mise en page */
+main{max-width:1120px;margin:0 auto;padding:0 20px 96px;display:flex;flex-direction:column;gap:clamp(80px,11vw,140px);position:relative}
+.hero{text-align:center;padding:clamp(56px,9vw,112px) 0 0;position:relative}
+.hero::before{content:"";position:absolute;inset:-120px -10% auto -10%;height:640px;z-index:-1;pointer-events:none;
+ background:radial-gradient(520px 300px at 25% 30%,rgba(0,113,227,.16),transparent 70%),radial-gradient(480px 280px at 78% 20%,rgba(175,82,222,.12),transparent 70%),radial-gradient(420px 260px at 55% 70%,rgba(255,55,95,.07),transparent 70%)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:980px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;font-weight:500;color:var(--t2)}
+.pill i{width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 0 3px rgba(48,209,88,.25)}
+.hero-title{font-size:clamp(3rem,10vw,6.5rem);font-weight:700;letter-spacing:-.045em;line-height:1;margin:22px 0 0;background:linear-gradient(135deg,var(--t1) 35%,#86868b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:clamp(1.25rem,3vw,2rem);font-weight:600;letter-spacing:-.025em;line-height:1.2;color:var(--t2);max-width:820px;margin:20px auto 0}
+.grad{background:linear-gradient(90deg,#0071e3,#7d5cff 55%,#ff375f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-loc{margin-top:18px;font-size:14px;color:var(--t2);display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.hero-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:clamp(48px,7vw,88px);text-align:left}
+.bento>.left{grid-column:span 12;display:flex;flex-direction:column;gap:16px}
+.bento>.portrait{grid-column:span 12}
+@media(min-width:1024px){.bento>.left{grid-column:span 8}.bento>.portrait{grid-column:span 4}}
+.quote-card{padding:clamp(28px,4vw,48px)}
+.quote-card q{display:block;quotes:none;font-size:clamp(1.4rem,2.6vw,2.1rem);font-weight:600;letter-spacing:-.028em;line-height:1.2}
+.quote-card p{margin-top:18px;font-size:16px;line-height:1.55;color:var(--t2)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{padding:22px 20px}
+.kpi b{display:block;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;letter-spacing:-.04em;line-height:1}
+.kpi span{display:block;margin-top:12px;font-size:13px;font-weight:600;color:var(--blue)}
+.kpi small{display:block;margin-top:2px;font-size:12px;color:var(--t2)}
+.portrait{position:relative;min-height:460px;overflow:hidden;padding:0!important}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%;transition:transform 1.2s var(--ease)}
+.portrait:hover img{transform:scale(1.04)}
+.portrait .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 24px 22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.portrait .cap b{display:block;font-size:13px;font-weight:600;letter-spacing:.02em}
+.portrait .cap span{font-size:22px;font-weight:700;letter-spacing:-.03em}
+#portrait-fallback-panel{background:linear-gradient(160deg,#2c2c2e,#000);color:#a1a1a6}
 
-        .editorial-card-hover:hover {
-            border-color: var(--border-strong);
-            box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
-        }
+/* Titres de section */
+.sec-head{text-align:center;max-width:760px;margin:0 auto 8px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:0;margin:0}
+.sec-title{font-size:clamp(2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:10px 0 0}
+.sec-desc{margin:16px auto 0;font-size:17px;line-height:1.5;color:var(--t2);max-width:640px}
+.sec-meta{margin-top:12px;font-size:13px;color:var(--t2)}
 
-        html.dark .editorial-card-hover:hover {
-            box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.55);
-        }
+/* Cartes */
+html body .editorial-card{background:var(--card);border:0;border-radius:28px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 40px -12px rgba(0,0,0,.08);transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .3s}
+html.dark body .editorial-card{box-shadow:inset 0 0 0 1px var(--line)}
+html body .editorial-card-hover:hover,html body .project-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -20px rgba(0,0,0,.2)}
+html body .editorial-subcard{background:var(--sub);border:0;border-radius:18px}
+html body .project-card{padding:0!important;border-radius:28px}
+html body .project-card>div:first-child{padding:28px 28px 8px}
+html body .project-card>div:first-child>div>.-mx-6{margin:-28px -28px 18px;border-radius:0;border:0}
+html body .project-card>div:last-child{padding:16px 28px 26px;border-color:var(--line)}
+html body .project-card h3{font-size:1.5rem;font-weight:600;letter-spacing:-.025em;line-height:1.15}
+html body .project-card p{font-size:.9375rem;line-height:1.55}
+html body .project-card p.font-medium{font-size:.8125rem}
+html body #skills-poles-container .editorial-card,html body #recommendations-grid .editorial-card{padding:28px}
+.skill-pill-btn,.project-skill-tag,.pole-select-btn,.copy-phone-btn,.context-open-modal,#active-filter-badge,#reset-filter-btn{border-radius:980px!important}
+.skill-pill-btn{padding:7px 13px!important}
+html body button.rounded-lg,html body a.rounded-lg{border-radius:980px}
+#radar-polygon,#radar-nodes circle{transition:all .5s var(--ease)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(128,128,128,.4);border-radius:10px;border:3px solid transparent;background-clip:content-box}
+::selection{background:var(--blue);color:#fff}
 
-        .editorial-subcard {
-            background-color: var(--bg-surface-muted);
-            border: 1px solid var(--border-subtle);
-        }
+/* Matrice de compétences simplifiée */
+.seg{display:flex;gap:6px;overflow-x:auto;padding:6px;background:var(--card);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line);scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg-btn{flex:1 0 auto;min-width:180px;display:flex;flex-direction:column;gap:2px;text-align:left;border:0;background:transparent;padding:12px 18px;border-radius:18px;cursor:pointer;transition:background .3s var(--ease),transform .2s}
+.seg-btn small{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--blue)}
+.seg-btn span{font-size:14px;font-weight:600;color:var(--t1);line-height:1.25}
+.seg-btn:hover{background:var(--sub)}
+.seg-btn.on{background:var(--blue)}.seg-btn.on small,.seg-btn.on span{color:#fff}
+.pole-head h3{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:700;letter-spacing:-.032em;line-height:1.1;margin:6px 0 0}
+.pole-head>p:not(.eyebrow){margin-top:8px;font-size:16px;color:var(--t2)}
+.skill-list{display:grid;gap:12px;margin-top:22px}
+.skill-row{background:var(--card);border-radius:24px;padding:24px 26px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 40px -14px rgba(0,0,0,.08);transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
+html.dark .skill-row{box-shadow:inset 0 0 0 1px var(--line)}
+.skill-row.on{box-shadow:0 0 0 2px var(--blue)}
+.skill-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.skill-top h4{font-size:1.1rem;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.skill-top span{flex:none;font-size:12px;font-weight:500;color:var(--t2);background:var(--sub);padding:3px 10px;border-radius:980px}
+.skill-row>p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--t2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.proj-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:5px 14px 5px 5px;border:0;border-radius:980px;background:var(--sub);color:var(--t1);font-size:12.5px;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.proj-chip:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px var(--blue)}
+.proj-chip b{flex:none;background:var(--blue);color:#fff;border-radius:980px;padding:2px 9px;font-size:11px;font-weight:600}
+.proj-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link-btn{margin-top:14px;padding:0;background:none;border:0;color:var(--blue);font-size:13px;font-weight:500;cursor:pointer}
+.link-btn:hover{text-decoration:underline}
+.bar-row{display:block;width:100%;margin:0 0 2px;padding:10px 12px;border:0;background:none;text-align:left;border-radius:16px;cursor:pointer;transition:background .2s}
+.bar-row:hover,.bar-row.on{background:var(--sub)}
+.bar-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:14px;font-weight:500}
+.bar-top b{color:var(--t2);font-weight:600}
+.bar{height:8px;border-radius:99px;background:var(--sub)}
+.bar-row:hover .bar,.bar-row.on .bar{background:var(--card)}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0071e3,#7d5cff);animation:grow 1.1s var(--ease)}
+@keyframes grow{from{width:0}}
 
-        /* Cadre Portrait Studio Monochrome 9:16 (Dieter Rams / Linear) */
-        .studio-portrait-frame {
-            background-color: #121417;
-            border: 1px solid var(--border-subtle);
-            aspect-ratio: 9 / 16;
-            position: relative;
-            overflow: hidden;
-        }
+/* Modale type "sheet" */
+#project-modal{background:rgba(0,0,0,.38)!important;-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%)}
+#project-modal>div{border-radius:32px;box-shadow:0 40px 120px rgba(0,0,0,.35)}
+#project-modal:not(.hidden)>div{animation:pop .45s var(--ease)}
+#project-modal>div>div:first-child,#project-modal>div>div:last-child{background:var(--card)!important;border-color:var(--line)}
+#toast-notification .editorial-card{border-radius:980px}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
 
-        .studio-portrait-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 10%;
-            filter: contrast(1.06);
-            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
-        }
-
-        .studio-portrait-frame:hover .studio-portrait-img {
-            transform: scale(1.02);
-            filter: contrast(1.12);
-        }
-
-        /* Repères optiques de visée aux 4 angles du cadre portrait */
-        .optical-mark {
-            position: absolute;
-            width: 14px;
-            height: 14px;
-            pointer-events: none;
-            z-index: 15;
-            opacity: 0.72;
-        }
-        .optical-mark-tl { top: 50px; left: 12px; border-top: 1.5px solid #94A3B8; border-left: 1.5px solid #94A3B8; }
-        .optical-mark-tr { top: 50px; right: 12px; border-top: 1.5px solid #94A3B8; border-right: 1.5px solid #94A3B8; }
-        .optical-mark-bl { bottom: 38px; left: 12px; border-bottom: 1.5px solid #94A3B8; border-left: 1.5px solid #94A3B8; }
-        .optical-mark-br { bottom: 38px; right: 12px; border-bottom: 1.5px solid #94A3B8; border-right: 1.5px solid #94A3B8; }
-
-        /* Transitions fluides du graphique radar SVG */
-        #radar-polygon,
-        #radar-nodes circle {
-            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        /* Barre de défilement sobre */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
-            border-radius: 4px;
-        }
-        html.dark ::-webkit-scrollbar-thumb {
-            background: #334155;
-        }
-
-        /* Optimisation Export PDF / Impression (window.print) */
-        @media print {
-            #topo-backdrop-layer,
-            #site-header,
-            #mobile-menu,
-            #toast-notification,
-            #filter-controls-bar,
-            #image-lightbox,
-            .no-print {
-                display: none !important;
-            }
-
-            body {
-                background: #FFFFFF !important;
-                color: #0F172A !important;
-                font-size: 11pt !important;
-            }
-
-            .editorial-card,
-            .editorial-subcard {
-                background: #FFFFFF !important;
-                border: 1px solid #CBD5E1 !important;
-                box-shadow: none !important;
-                break-inside: avoid;
-            }
-
-            main {
-                padding-top: 0 !important;
-                max-width: 100% !important;
-            }
-
-            .project-card {
-                opacity: 1 !important;
-                transform: none !important;
-            }
-        }
-    </style>
+/* Apparition au scroll */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media print{.nav,#mobile-menu,#toast-notification,#filter-controls-bar,#image-lightbox,.no-print,.hero::before{display:none!important}
+ body{background:#fff!important}.reveal{opacity:1!important;transform:none!important}
+ html body .editorial-card,html body .editorial-subcard{box-shadow:none!important;border:1px solid #ccc!important;break-inside:avoid}}
+</style>
 </head>
-<body class="font-sans antialiased selection:bg-cobalt-700 selection:text-white transition-colors duration-200 overflow-x-hidden relative">
-
-    <!-- FOND TOPOGRAPHIQUE ALPIN IGN / SWISSTOPO ANIMÉ (MARCHING SQUARES TEMPS RÉEL) -->
-    <div id="topo-backdrop-layer" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
-        <canvas id="topo-bg-canvas" class="w-full h-full block"></canvas>
-    </div>
+<body class="font-sans antialiased overflow-x-hidden relative">
 
     <!-- NOTIFICATION TOAST DISCRÈTE (REMPLACE ALERT) -->
     <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none transition-all duration-200">
@@ -210,324 +190,105 @@
         </div>
     </div>
 
-    <!-- EN-TÊTE DE NAVIGATION FIXE (GRILLE SUISSE) -->
-    <header id="site-header" class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <!-- Identifiant technique -->
-            <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-                <div class="w-8 h-8 rounded-md bg-slate-950 dark:bg-white text-white dark:text-slate-950 flex items-center justify-center font-mono text-xs font-semibold tracking-tighter">
-                    AT
-                </div>
-                <div class="flex flex-col">
-                    <span class="text-sm font-semibold tracking-tight text-slate-950 dark:text-white leading-none">Alexis TABESSE</span>
-                    <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400 mt-1">INGÉNIEUR GÉNÉRALISTE</span>
-                </div>
-            </a>
+<header id="site-header" class="nav">
+  <div class="nav-in">
+    <a href="#top" class="nav-brand">Alexis Tabesse</a>
+    <nav aria-label="Navigation principale" class="nav-links hidden md:flex items-center">
+      <a href="#competences">Matrice Compétences</a><a href="#projets">Études de Cas (13)</a><a href="#parcours">Parcours &amp; Formation</a><a href="#certifications">Certifications</a><a href="#recommandations">Recommandations</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button id="theme-toggle-btn" type="button" aria-label="Basculer le mode clair ou sombre" class="icon-btn">
+        <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path></svg>
+        <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <button id="print-cv-btn" type="button" class="hidden sm:inline-flex btn btn-primary" style="padding:7px 16px;font-size:13px">Export PDF</button>
+      <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" class="icon-btn md:hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"></path></svg></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden px-4 pb-3 space-y-1" style="border-top:1px solid var(--line)">
+    <a href="#competences" class="mobile-nav-link block px-3 py-3 text-sm font-medium">01. Matrice Compétences</a>
+    <a href="#projets" class="mobile-nav-link block px-3 py-3 text-sm font-medium">02. Études de Cas (13)</a>
+    <a href="#parcours" class="mobile-nav-link block px-3 py-3 text-sm font-medium">03. Parcours &amp; Formation</a>
+    <a href="#certifications" class="mobile-nav-link block px-3 py-3 text-sm font-medium">04. Certifications &amp; Langues</a>
+    <a href="#recommandations" class="mobile-nav-link block px-3 py-3 text-sm font-medium">05. Recommandations</a>
+    <button type="button" onclick="window.print()" class="w-full text-left px-3 py-3 text-sm font-medium" style="color:var(--blue)">→ Exporter le portfolio en PDF</button>
+  </div>
+</header>
 
-            <!-- Liens Desktop -->
-            <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-600 dark:text-slate-300">
-                <a href="#competences" class="hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors py-2">Matrice Compétences</a>
-                <a href="#projets" class="hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors py-2">Études de Cas (13)</a>
-                <a href="#parcours" class="hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors py-2">Parcours &amp; Formation</a>
-                <a href="#certifications" class="hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors py-2">Certifications</a>
-                <a href="#recommandations" class="hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors py-2">Recommandations</a>
-            </nav>
+<main id="top">
+<section aria-labelledby="hero-heading" class="hero">
+  <span class="pill"><i></i>Arts &amp; Métiers × Budapest University of Technology and Economics</span>
+  <h1 id="hero-heading" class="hero-title">Alexis TABESSE</h1>
+  <p class="hero-sub">Recherche d'opportunités en <span class="grad">pilotage d'affaires / de projets complexes.</span></p>
+  <p class="hero-loc"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"></path><circle cx="12" cy="11" r="2.5"></circle></svg><span>Rouen et périphérie, Normandie, France</span><span>•</span><span>REF // ENSAM-2027 • ROUEN</span></p>
+  <div class="hero-cta">
+    <a href="https://www.linkedin.com/in/alexis-tabesse-33844022a/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Profil LinkedIn <span aria-hidden="true">↗</span></a>
+    <button id="copy-email-btn" type="button" data-email="tabessealexis@gmail.com" class="btn btn-ghost">tabessealexis@gmail.com</button>
+    <a href="#competences" class="btn btn-link">Explorer la matrice <span aria-hidden="true">↓</span></a>
+  </div>
 
-            <!-- Contrôles globaux : Thème, Export PDF, Menu Mobile -->
-            <div class="flex items-center gap-2">
-                <button id="theme-toggle-btn" type="button" aria-label="Basculer le mode clair ou sombre" class="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
-                    <!-- Icône Soleil (Mode sombre actif) -->
-                    <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
-                    </svg>
-                    <!-- Icône Lune (Mode clair actif) -->
-                    <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                </button>
+  <div class="bento">
+    <div class="left">
+      <div class="editorial-card quote-card">
+        <q>« Conception, pilotage de projet et optimisation de ressources appliqués aux systèmes complexes. »</q>
+        <p>Technicien devenu ingénieur, formé par l'alternance et le Programme Grande École des Arts et Métiers, j'allie rigueur d'exécution terrain (Chantier pharmaceutique, Marché de branchement Enedis, Conception électromécanique) et pilotage financier d'affaires.</p>
+      </div>
+      <div class="kpis">
+        <div class="editorial-card kpi"><b>1 / 63</b><span>Classement BUT GEII</span><small>Major de promotion</small></div>
+        <div class="editorial-card kpi"><b>41 / 1223</b><span>Classement ENSAM</span><small>Top 3,5 % Promo</small></div>
+        <div class="editorial-card kpi"><b>3,64/4</b><span>GPA BME Budapest</span><small>Thermal &amp; Mech. Eng.</small></div>
+        <div class="editorial-card kpi"><b>925 / 990</b><span>Score TOEIC • ETS</span><small>Anglais des affaires</small></div>
+      </div>
+    </div>
+    <figure class="editorial-card portrait" style="margin:0">
+      <img id="studio-portrait-img" src="images/hoka.png" alt="Portrait d'Alexis TABESSE, ingénieur systèmes et énergie">
+      <div id="portrait-fallback-panel" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center"><div class="text-sm font-semibold">ALEXIS TABESSE</div></div>
+      <figcaption class="cap"><b>Course HOKA 10 km Paris Centre</b><span>10 km en 40:39 min</span></figcaption>
+    </figure>
+  </div>
+</section>
 
-                <button id="print-cv-btn" type="button" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-800 dark:text-slate-200 hover:border-cobalt-700 dark:hover:border-cobalt-500 hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                        <rect x="6" y="14" width="12" height="8"></rect>
-                    </svg>
-                    <span>Export PDF</span>
-                </button>
-
-                <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" class="md:hidden p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Menu Mobile Déroulant -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F17] px-4 py-3 space-y-1">
-            <a href="#competences" class="mobile-nav-link block px-3 py-2.5 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">01. Matrice Compétences</a>
-            <a href="#projets" class="mobile-nav-link block px-3 py-2.5 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">02. Études de Cas (13)</a>
-            <a href="#parcours" class="mobile-nav-link block px-3 py-2.5 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">03. Parcours &amp; Formation</a>
-            <a href="#certifications" class="mobile-nav-link block px-3 py-2.5 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">04. Certifications &amp; Langues</a>
-            <a href="#recommandations" class="mobile-nav-link block px-3 py-2.5 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">05. Recommandations</a>
-            <button type="button" onclick="window.print()" class="w-full text-left px-3 py-2.5 rounded-md text-xs font-mono font-medium text-cobalt-700 dark:text-cobalt-400 hover:bg-slate-100 dark:hover:bg-slate-800">
-                → Exporter le portfolio en PDF
-            </button>
-        </div>
-    </header>
-
-    <!-- CONTENU PRINCIPAL AU-DESSUS DU FOND TOPOGRAPHIQUE (Z-INDEX: 10) -->
-    <main id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-14 sm:space-y-20">
-
-        <!-- =====================================================================
-             SECTION 1 : HERO ASYMÉTRIQUE + PORTRAIT STUDIO MONOCHROME (9:16)
-             ===================================================================== -->
-        <section aria-labelledby="hero-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-
-            <!-- Colonne Gauche : Identité, Accroche LinkedIn, Actions & 4 KPIs -->
-            <div class="lg:col-span-7 xl:col-span-8 editorial-card rounded-xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
-                <div class="space-y-5">
-                    <!-- Badge Statut & Référence -->
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cobalt-200 dark:border-cobalt-900 bg-cobalt-50 dark:bg-cobalt-950/60 text-cobalt-700 dark:text-cobalt-300 font-mono text-[11px] font-medium">
-                            <span class="w-2 h-2 rounded-full bg-cobalt-700 dark:bg-cobalt-400 animate-pulse"></span>
-                            <span>ARTS &amp; MÉTIERS x BUDAPEST UNIVERSITY OF TECHNOLOGY AND ECONOMICS</span>
-                        </div>
-                        <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500">REF // ENSAM-2027 • ROUEN</span>
-                    </div>
-
-                    <!-- Titre Principal & Sous-titre -->
-                    <div class="space-y-2.5">
-                        <h1 id="hero-heading" class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white">
-                            Alexis TABESSE
-                        </h1>
-                        <p class="text-base sm:text-lg font-medium text-cobalt-700 dark:text-cobalt-400">
-                            Recherche d'opportunités en pilotage d'affaires / de projets complexes.
-                        </p>
-                        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mono pt-0.5">
-                            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"></path>
-                                <circle cx="12" cy="11" r="2.5"></circle>
-                            </svg>
-                            <span>Rouen et périphérie, Normandie, France</span>
-                        </div>
-                    </div>
-
-                    <!-- Accroche issue du profil LinkedIn -->
-                    <blockquote class="border-l-2 border-cobalt-700 dark:border-cobalt-500 pl-4 py-1 space-y-2">
-                        <p class="text-sm sm:text-base text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
-                            « Je m'attaque aux systèmes complexes là où d'autres s'arrêtent : conception, pilotage de projet, optimisation de ressources. »
-                        </p>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Technicien devenu ingénieur, formé par l'alternance et le Programme Grande École des Arts et Métiers, j'allie rigueur d'exécution terrain (Chantier pharmaceutique, Marché de branchement Enedis, Conception électromécanique) et pilotage financier d'affaires.
-                        </p>
-                    </blockquote>
-
-                    <!-- Boutons d'action : LinkedIn + Copie Email + Exploration -->
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <a href="https://www.linkedin.com/in/alexis-tabesse-33844022a/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-cobalt-700 hover:bg-cobalt-800 dark:bg-cobalt-600 dark:hover:bg-cobalt-500 text-white text-xs sm:text-sm font-medium transition-colors shadow-sm">
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
-                            </svg>
-                            <span>Profil LinkedIn</span>
-                            <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path d="M7 17L17 7M7 7h10v10"></path>
-                            </svg>
-                        </a>
-
-                        <button id="copy-email-btn" type="button" data-email="tabessealexis@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-cobalt-700 dark:hover:border-cobalt-500 text-slate-900 dark:text-slate-100 text-xs sm:text-sm font-mono transition-colors">
-                            <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                            </svg>
-                            <span>tabessealexis@gmail.com</span>
-                        </button>
-
-                        <a href="#competences" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cobalt-700 dark:hover:text-cobalt-400 transition-colors">
-                            <span>Explorer la matrice</span>
-                            <span aria-hidden="true">↓</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 4 Indicateurs Clés Vérifiés (KPIs LinkedIn & Académiques) -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
-                    <div class="editorial-subcard rounded-lg p-3.5">
-                        <div class="font-mono text-lg sm:text-xl font-bold text-slate-950 dark:text-white tracking-tight">1 / 63</div>
-                        <div class="text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 mt-0.5">Classement BUT GEII</div>
-                        <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">Major de promotion</div>
-                    </div>
-                    <div class="editorial-subcard rounded-lg p-3.5">
-                        <div class="font-mono text-lg sm:text-xl font-bold text-slate-950 dark:text-white tracking-tight">41 / 1223</div>
-                        <div class="text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 mt-0.5">Classement ENSAM</div>
-                        <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">Top 3,5 % Promo</div>
-                    </div>
-                    <div class="editorial-subcard rounded-lg p-3.5">
-                        <div class="font-mono text-lg sm:text-xl font-bold text-slate-950 dark:text-white tracking-tight">3,64/4</div>
-                        <div class="text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 mt-0.5">GPA BME Budapest</div>
-                        <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">Thermal &amp; Mech. Eng.</div>
-                    </div>
-                    <div class="editorial-subcard rounded-lg p-3.5">
-                        <div class="font-mono text-lg sm:text-xl font-bold text-slate-950 dark:text-white tracking-tight">925 / 990</div>
-                        <div class="text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 mt-0.5">Score TOEIC • ETS</div>
-                        <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400">Anglais des affaires</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Colonne Droite : Cadre Portrait Studio Monochrome 9:16 -->
-            <div class="lg:col-span-5 xl:col-span-4 flex flex-col">
-                <div class="studio-portrait-frame rounded-xl w-full max-w-md mx-auto lg:max-w-none flex flex-col justify-between shadow-sm group">
-                    <!-- En-tête technique JetBrains Mono -->
-                    <div class="relative z-20 px-3.5 py-2.5 bg-[#121417]/90 border-b border-slate-800 flex items-center justify-between gap-2">
-                        <span class="font-mono text-[10px] tracking-wider text-slate-300 uppercase">
-                            FIG. 01 // COURSE HOKA 10 KM PARIS CENTRE
-                        </span>
-                    </div>
-
-                    <!-- Repères optiques de visée aux 4 angles -->
-                    <span class="optical-mark optical-mark-tl" aria-hidden="true"></span>
-                    <span class="optical-mark optical-mark-tr" aria-hidden="true"></span>
-                    <span class="optical-mark optical-mark-bl" aria-hidden="true"></span>
-                    <span class="optical-mark optical-mark-br" aria-hidden="true"></span>
-
-                    <!-- Zone Image Studio -->
-                    <div class="relative flex-1 w-full h-full overflow-hidden flex items-center justify-center">
-                        <img
-                            id="studio-portrait-img"
-                            src="images/hoka.png"
-                            alt="Portrait studio monochrome d'Alexis TABESSE, ingénieur systèmes et énergie"
-                            class="studio-portrait-img"
-                        >
-
-                        <!-- Fallback Studio élégant si le fichier local est absent -->
-                        <div id="portrait-fallback-panel" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#181B20] to-[#0E1013]">
-                            <div class="w-24 h-24 rounded-full border border-slate-700 bg-slate-900/90 flex items-center justify-center mb-4 shadow-inner">
-                                <svg class="w-12 h-12 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="8" r="4"></circle>
-                                    <path d="M4 20c1.8-3.8 5-5.5 8-5.5s6.2 1.7 8 5.5"></path>
-                                </svg>
-                            </div>
-                            <div class="font-mono text-xs text-slate-200 font-semibold tracking-wider">ALEXIS TABESSE</div>
-                            <div class="font-mono text-[10px] text-slate-400 mt-1">STUDIO MONOCHROME • 9:16</div>
-                        </div>
-                    </div>
-
-                    <!-- Légende technique inférieure -->
-                    <div class="relative z-20 px-3.5 py-2 bg-[#121417]/90 border-t border-slate-800 flex items-center justify-between font-mono text-[10px] text-slate-400">
-                        <span>RATIO 9:16 • CALIBRAGE COULEUR</span>
-                        <span>10 KM 40:39 MIN</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             SECTION 2 : MATRICE BIDIRECTIONNELLE COMPÉTENCES ↔ PROJETS & RADAR SVG
-             ===================================================================== -->
-        <section id="competences" aria-labelledby="skills-heading" class="space-y-6">
-            <!-- En-tête de section -->
-            <div class="editorial-card rounded-xl p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div class="space-y-1.5">
-                    <div class="font-mono text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 uppercase tracking-wider">
-                        01 // CARTOGRAPHIE DES COMPÉTENCES &amp; CORRÉLATION PROJETS
-                    </div>
-                    <h2 id="skills-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-                        Matrice Interactive Compétences ↔ Réalisations
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-                        Cliquez sur une compétence, un pôle d'expertise ou un sommet du radar heptagonal pour filtrer les études de cas associées et visualiser leur application opérationnelle.
-                    </p>
-                </div>
-
-                <div id="filter-controls-bar" class="flex items-center gap-2.5 shrink-0">
-                    <span id="active-filter-badge" class="font-mono text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                        Vue globale (13/13 projets)
-                    </span>
-                    <button id="reset-filter-btn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-cobalt-700 hover:bg-cobalt-800 text-white font-mono text-xs font-medium transition-colors">
-                        Réinitialiser ×
-                    </button>
-                </div>
-            </div>
-
-            <!-- Bandeau contextuel dynamique lors d'un filtrage actif -->
-            <div id="filter-context-banner" class="hidden editorial-card rounded-xl p-5 border-l-4 border-l-cobalt-700 dark:border-l-cobalt-500">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-2">
-                            <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-cobalt-50 dark:bg-cobalt-950 text-cobalt-700 dark:text-cobalt-300 border border-cobalt-200 dark:border-cobalt-800" id="context-pole-label">Pôle</span>
-                            <h3 id="context-skill-title" class="text-base font-bold text-slate-950 dark:text-white">Compétence sélectionnée</h3>
-                        </div>
-                        <p id="context-skill-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-                    </div>
-                    <div id="context-project-links" class="flex flex-wrap items-center gap-2"></div>
-                </div>
-            </div>
-
-            <!-- Grille Matrice (4 Pôles à gauche/centre + Radar Heptagonal SVG à droite) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-                <!-- 4 Pôles de compétences (Colonnes 1 à 8) -->
-                <div id="skills-poles-container" class="lg:col-span-7 xl:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Généré dynamiquement en JavaScript -->
-                </div>
-
-                <!-- Graphique Radar SVG Heptagonal à 7 Axes (Colonnes 9 à 12) -->
-                <div class="lg:col-span-5 xl:col-span-4 editorial-card rounded-xl p-6 flex flex-col justify-between gap-4">
-                    <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-                        <div>
-                            <span class="font-mono text-[10px] text-slate-400 uppercase block">SPECTRE D'INGÉNIERIE</span>
-                            <h3 class="text-sm font-bold text-slate-950 dark:text-white">Radar Heptagonal (7 Axes)</h3>
-                        </div>
-                        <span id="radar-mode-tag" class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                            PROFIL GLOBAL
-                        </span>
-                    </div>
-
-                    <!-- SVG Radar Interactif -->
-                    <div class="w-full flex items-center justify-center py-2">
-                        <svg id="skills-radar-svg" viewBox="0 0 390 340" class="w-full max-w-[380px] h-auto select-none" role="img" aria-label="Graphique radar heptagonal des 7 axes de compétences d'Alexis Tabesse">
-                            <!-- Grilles heptagonales concentriques (25%, 50%, 75%, 100%) -->
-                            <g id="radar-grid" fill="none" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="1"></g>
-                            <!-- Axes radiaux -->
-                            <g id="radar-axes" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="1" stroke-dasharray="2,2"></g>
-                            <!-- Polygone de performance dynamique -->
-                            <polygon id="radar-polygon" points="" fill="rgba(29, 78, 216, 0.16)" stroke="#1D4ED8" stroke-width="2"></polygon>
-                            <!-- Nœuds cliquables sur les 7 axes -->
-                            <g id="radar-nodes"></g>
-                            <!-- Libellés des 7 axes -->
-                            <g id="radar-labels" class="font-mono text-[10px] fill-slate-600 dark:fill-slate-300"></g>
-                        </svg>
-                    </div>
-
-                    <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                        <span>Cliquer sur un sommet pour filtrer</span>
-                        <span class="text-cobalt-700 dark:text-cobalt-400">ÉCHELLE 0–100</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <section id="competences" aria-labelledby="skills-heading" class="space-y-8">
+<div class="sec-head">
+  <p class="eyebrow">01 · Cartographie des compétences &amp; corrélation projets</p>
+  <h2 id="skills-heading" class="sec-title">Matrice Interactive Compétences ↔ Réalisations</h2>
+  <p class="sec-desc">Quatre pôles d'expertise. Choisissez-en un pour lire chaque compétence, voir où elle a été mise en pratique et ouvrir directement les projets concernés.</p>
+</div>
+<div id="pole-tabs" class="seg" role="tablist" aria-label="Pôles de compétences"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <div id="skills-poles-container" class="lg:col-span-8"></div>
+  <aside class="lg:col-span-4 editorial-card p-7 lg:sticky lg:top-20">
+    <p class="eyebrow">Spectre d'ingénierie</p>
+    <h3 class="text-xl font-semibold mt-1">Niveau par domaine</h3>
+    <p class="text-sm mt-2" style="color:var(--t2)">7 axes · échelle 0–100. Cliquez sur une ligne pour voir la compétence correspondante.</p>
+    <div id="strengths-list" class="mt-5"></div>
+  </aside>
+</div>
+</section>
 
         <!-- =====================================================================
              SECTION 3 : 13 ÉTUDES DE CAS TECHNIQUES (DÉTAIL EN MODALE 4 VOLETS)
              ===================================================================== -->
         <section id="projets" aria-labelledby="projects-heading" class="space-y-6">
-            <div class="editorial-card rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div class="space-y-1.5">
-                    <div class="font-mono text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 uppercase tracking-wider">
-                        02 // RÉALISATIONS INDUSTRIELLES &amp; PROJETS D'INGÉNIERIE
-                    </div>
-                    <h2 id="projects-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-                        Études de Cas &amp; Dossiers Techniques
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                        Sélectionnez une réalisation pour consulter le dossier complet structuré en 4 volets (Contexte, Méthodologie, Compétences, Résultats).
-                    </p>
-                </div>
-                <div class="font-mono text-xs text-slate-500 dark:text-slate-400">
-                    13 DOSSIERS DOCUMENTÉS
-                </div>
-            </div>
+<div class="sec-head">
+  <p class="eyebrow">02 · Réalisations industrielles &amp; projets d'ingénierie</p>
+  <h2 id="projects-heading" class="sec-title">Études de Cas &amp; Dossiers Techniques</h2>
+  <p class="sec-desc">Sélectionnez une réalisation pour consulter le dossier complet structuré en 4 volets (Contexte, Méthodologie, Compétences, Résultats).</p><p class="sec-meta">13 dossiers documentés</p>
+</div>
+<div id="filter-controls-bar" class="flex flex-wrap items-center justify-center gap-2.5">
+  <span id="active-filter-badge" class="text-xs px-4 py-2 font-medium" style="background:var(--card);box-shadow:inset 0 0 0 1px var(--line)">Vue globale (13/13 projets)</span>
+  <button id="reset-filter-btn" type="button" class="hidden px-4 py-2 bg-cobalt-700 text-white text-xs font-medium">Réinitialiser ×</button>
+</div>
+<div id="filter-context-banner" class="hidden editorial-card p-6 sm:p-7">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="space-y-1.5 min-w-0">
+      <span id="context-pole-label" class="eyebrow block">Pôle</span>
+      <h3 id="context-skill-title" class="text-lg font-semibold">Compétence sélectionnée</h3>
+      <p id="context-skill-desc" class="text-sm leading-relaxed" style="color:var(--t2)"></p>
+    </div>
+    <div id="context-project-links" class="flex flex-wrap items-center gap-2"></div>
+  </div>
+</div>
 
             <!-- Grille des 13 Études de Cas -->
             <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -554,7 +315,7 @@
                 <div class="relative border-l border-slate-200 dark:border-slate-800 ml-2.5 space-y-7">
                     <!-- Poste 1 : Eiffage Rouen -->
                     <article class="relative pl-6">
-                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-cobalt-700 dark:bg-cobalt-500 ring-4 ring-white dark:ring-[#111827]"></span>
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-cobalt-700 dark:bg-cobalt-500 ring-4 ring-white dark:ring-[#1c1c1e]"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h3 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">Assistant responsable d'affaires</h3>
                             <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-cobalt-50 dark:bg-cobalt-950 text-cobalt-700 dark:text-cobalt-300 border border-cobalt-200 dark:border-cobalt-800">
@@ -571,7 +332,7 @@
 
                     <!-- Poste 2 : Eiffage Novo Nordisk -->
                     <article class="relative pl-6">
-                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#111827]"></span>
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#1c1c1e]"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h3 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">Assistant responsable d'affaires — Grand Projet</h3>
                             <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Juin 2026 – Sept. 2026</span>
@@ -586,7 +347,7 @@
 
                     <!-- Poste 3 : Formula Student -->
                     <article class="relative pl-6">
-                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#111827]"></span>
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#1c1c1e]"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h3 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">Responsable du département Génie Électrique</h3>
                             <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Sept. 2024 – Avr. 2026</span>
@@ -601,7 +362,7 @@
 
                     <!-- Poste 4 : Eiffage Le Havre -->
                     <article class="relative pl-6">
-                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#111827]"></span>
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#1c1c1e]"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h3 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">Assistant responsable d'affaires — Marché ENEDIS</h3>
                             <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Juin 2025 – Sept. 2025</span>
@@ -616,7 +377,7 @@
 
                     <!-- Poste 5 : Technomap -->
                     <article class="relative pl-6">
-                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#111827]"></span>
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#1c1c1e]"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h3 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">Technicien développement automobile</h3>
                             <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Août 2023 – Août 2024</span>
@@ -631,7 +392,7 @@
 
                     <!-- Poste 6 : Ekium -->
                     <article class="relative pl-6">
-                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#111827]"></span>
+                        <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-[#1c1c1e]"></span>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h3 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">Technicien d'études EIA</h3>
                             <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Sept. 2022 – Août 2023</span>
@@ -748,22 +509,11 @@
              SECTION 5 : RECOMMANDATIONS PROFESSIONNELLES & ACADÉMIQUES
              ===================================================================== -->
         <section id="recommandations" aria-labelledby="recommendations-heading" class="space-y-6">
-            <div class="editorial-card rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div class="space-y-1.5">
-                    <div class="font-mono text-[11px] font-medium text-cobalt-700 dark:text-cobalt-400 uppercase tracking-wider">
-                        06 // RÉFÉRENCES &amp; TÉMOIGNAGES TERRAIN
-                    </div>
-                    <h2 id="recommendations-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-                        Recommandations
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                        Retours d'expérience de responsables d'affaires, maîtres d'apprentissage et encadrants industriels.
-                    </p>
-                </div>
-                <div id="recommendations-count" class="font-mono text-xs text-slate-500 dark:text-slate-400">
-                    3 RÉFÉRENCES
-                </div>
-            </div>
+<div class="sec-head">
+  <p class="eyebrow">06 · Références &amp; témoignages terrain</p>
+  <h2 id="recommendations-heading" class="sec-title">Recommandations</h2>
+  <p class="sec-desc">Retours d'expérience de responsables d'affaires, maîtres d'apprentissage et encadrants industriels.</p><p id="recommendations-count" class="sec-meta">3 RÉFÉRENCES</p>
+</div>
 
             <!-- Grille des Recommandations -->
             <div id="recommendations-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1131,9 +881,9 @@
                     skills: ['cost-management', 'suivi-chantier', 'plan-prevention', 'gestion-achats', 'dalux', 'distrib-ht-bt', 'atex-nfc15100'],
                     problem: "Les environnements pharmaceutiques et industriels exigeants imposent une traçabilité qualité sans faille, le respect strict des exigences HSE (plans de prévention) et une coordination serrée des approvisionnements et sous-traitants.",
                     method: "Déploiement quotidien de Dalux pour le suivi des contrôles qualité et levées de réserves sur site, élaboration des plans de prévention, consultation fournisseurs et pilotage des achats et tableaux de bord sous Excel.",
-                    results: "Exécution conforme aux standards pharmaceutiques, fluidification des interfaces entre bureaux d'études, achats et équipes terrain, et montée en responsabilité autonome sur le suivi d'affaires à Rouen.",
+                    results: "Exécution conforme aux standards pharmaceutiques, fluidification des interfaces entre bureaux d'études, achats et équipes terrain, et montée en responsabilité autonome sur le suivi d'affaires.",
                     metrics: [
-                        { label: 'Site Industriel', value: 'Novo Nordisk NNP6' },
+                        { label: 'Surfaces cumulées des bâtiments', value: '40 000m²' },
                         { label: 'Outil Terrain', value: 'Dalux & HSE' },
                         { label: 'Rôle', value: 'Ass. Resp. Affaires' }
                     ]
@@ -1414,7 +1164,7 @@
             const contextSkillTitle = document.getElementById('context-skill-title');
             const contextSkillDesc = document.getElementById('context-skill-desc');
             const contextProjectLinks = document.getElementById('context-project-links');
-            const radarModeTag = document.getElementById('radar-mode-tag');
+            const radarModeTag = { textContent: '' };
 
             function findSkillById(skillId) {
                 for (const pole of SKILL_POLES) {
@@ -1431,205 +1181,83 @@
             /* =====================================================================
 3. RENDU DYNAMIQUE DE LA MATRICE COMPÉTENCES & DU RADAR HEPTAGONAL SVG
                ===================================================================== */
+            let viewPoleId = SKILL_POLES[0].id;
+
             function renderSkillsPoles() {
-                polesContainer.innerHTML = SKILL_POLES.map(pole => {
-                    const isPoleSelected = activePoleId === pole.id;
-                    const poleBorderClass = isPoleSelected
-                        ? 'border-cobalt-700 dark:border-cobalt-500 ring-1 ring-cobalt-700/20'
-                        : '';
+                if (activePoleId) viewPoleId = activePoleId;
+                const tabs = document.getElementById('pole-tabs');
+                tabs.innerHTML = SKILL_POLES.map(p => `
+                    <button type="button" role="tab" aria-selected="${p.id === viewPoleId}" data-tab="${p.id}" class="seg-btn ${p.id === viewPoleId ? 'on' : ''}">
+                        <small>${p.code}</small><span>${p.title}</span>
+                    </button>`).join('');
+                tabs.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
+                    viewPoleId = b.getAttribute('data-tab');
+                    activeSkillId = null; activePoleId = null;
+                    syncUI();
+                }));
 
-                    const skillsButtonsHtml = pole.skills.map(skill => {
-                        const isSkillActive = activeSkillId === skill.id;
-                        const btnClasses = isSkillActive
-                            ? 'bg-cobalt-700 dark:bg-cobalt-600 text-white border-cobalt-700 dark:border-cobalt-500 shadow-xs'
-                            : 'bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-cobalt-600 dark:hover:border-cobalt-400 hover:text-cobalt-700 dark:hover:text-cobalt-300';
-
-                        return `
-                            <button
-                                type="button"
-                                data-skill-id="${skill.id}"
-                                class="skill-pill-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium transition-all cursor-pointer ${btnClasses}"
-                            >
-                                <span>${skill.name}</span>
-                                <span class="font-mono text-[10px] opacity-75">(${skill.projects.length})</span>
-                            </button>
-                        `;
+                const pole = findPoleById(viewPoleId);
+                const projCount = new Set(pole.skills.flatMap(s => s.projects)).size;
+                const rows = pole.skills.map(skill => {
+                    const on = activeSkillId === skill.id;
+                    const chips = skill.projects.map(pid => {
+                        const i = PROJECTS_DATA.findIndex(p => p.id === pid);
+                        const pr = PROJECTS_DATA[i];
+                        return `<button type="button" data-open-modal-idx="${i}" class="proj-chip" title="${pr.title}"><b>${pr.code.replace('DOSSIER // ', '')}</b><span>${pr.title}</span></button>`;
                     }).join('');
-
                     return `
-                        <article class="editorial-card rounded-xl p-5 flex flex-col justify-between gap-4 ${poleBorderClass}">
-                            <div class="space-y-1">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="font-mono text-[10px] font-semibold text-cobalt-700 dark:text-cobalt-400">${pole.code}</span>
-                                    <button
-                                        type="button"
-                                        data-pole-id="${pole.id}"
-                                        class="pole-select-btn font-mono text-[10px] px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-cobalt-700 dark:hover:text-cobalt-300 hover:border-cobalt-600 transition-colors"
-                                    >
-                                        ${isPoleSelected ? 'Pôle actif ✓' : 'Filtrer pôle'}
-                                    </button>
-                                </div>
-                                <h3 class="text-base font-bold text-slate-950 dark:text-white">${pole.title}</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">${pole.subtitle}</p>
-                            </div>
-                            <div class="flex flex-wrap gap-2 pt-1">
-                                ${skillsButtonsHtml}
-                            </div>
-                        </article>
-                    `;
+                        <article class="skill-row ${on ? 'on' : ''}" data-skill-row="${skill.id}">
+                            <div class="skill-top"><h4>${skill.name}</h4><span>${skill.projects.length} projet${skill.projects.length > 1 ? 's' : ''}</span></div>
+                            <p>${skill.context}</p>
+                            <div class="chips">${chips}</div>
+                            <button type="button" data-skill-filter="${skill.id}" class="link-btn">${on ? 'Filtre actif ✓ — retirer' : 'Filtrer les études de cas ↓'}</button>
+                        </article>`;
                 }).join('');
 
-                polesContainer.querySelectorAll('.skill-pill-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const sid = btn.getAttribute('data-skill-id');
-                        if (activeSkillId === sid) {
-                            activeSkillId = null;
-                            activePoleId = null;
-                        } else {
-                            activeSkillId = sid;
-                            const found = findSkillById(sid);
-                            activePoleId = found ? found.pole.id : null;
-                        }
-                        syncUI();
-                    });
-                });
+                polesContainer.innerHTML = `
+                    <div class="pole-head">
+                        <p class="eyebrow">${pole.code}</p>
+                        <h3>${pole.title}</h3>
+                        <p>${pole.subtitle}</p>
+                        <button type="button" data-pole-filter="${pole.id}" class="btn btn-ghost" style="padding:8px 16px;font-size:13px;margin-top:14px">Voir les ${projCount} études de cas du pôle ↓</button>
+                    </div>
+                    <div class="skill-list">${rows}</div>`;
 
-                polesContainer.querySelectorAll('.pole-select-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const pid = btn.getAttribute('data-pole-id');
-                        if (activePoleId === pid && !activeSkillId) {
-                            activePoleId = null;
-                        } else {
-                            activePoleId = pid;
-                            activeSkillId = null;
-                        }
-                        syncUI();
-                    });
+                const goProjects = () => document.getElementById('projets').scrollIntoView({ behavior: 'smooth' });
+                polesContainer.querySelectorAll('[data-skill-filter]').forEach(b => b.addEventListener('click', () => {
+                    const sid = b.getAttribute('data-skill-filter');
+                    if (activeSkillId === sid) { activeSkillId = null; activePoleId = null; syncUI(); return; }
+                    activeSkillId = sid; activePoleId = pole.id;
+                    syncUI(); goProjects();
+                }));
+                polesContainer.querySelector('[data-pole-filter]').addEventListener('click', () => {
+                    activePoleId = pole.id; activeSkillId = null;
+                    syncUI(); goProjects();
                 });
+                polesContainer.querySelectorAll('.proj-chip').forEach(b => b.addEventListener('click', () => {
+                    openProjectModal(parseInt(b.getAttribute('data-open-modal-idx'), 10));
+                }));
+
+                renderStrengths();
             }
 
-            function renderRadarChart() {
-                const gridGroup = document.getElementById('radar-grid');
-                const axesGroup = document.getElementById('radar-axes');
-                const polygonEl = document.getElementById('radar-polygon');
-                const nodesGroup = document.getElementById('radar-nodes');
-                const labelsGroup = document.getElementById('radar-labels');
-
-                const cx = 195;
-                const cy = 170;
-                const maxRadius = 96;
-                const totalAxes = RADAR_AXES.length;
-
-                let values = RADAR_AXES.map(a => a.baseValue);
-                if (activeSkillId) {
-                    const found = findSkillById(activeSkillId);
-                    if (found && found.skill.radarWeights) {
-                        values = found.skill.radarWeights;
-                    }
-                } else if (activePoleId) {
-                    const pole = findPoleById(activePoleId);
-                    if (pole && pole.radarWeights) {
-                        values = pole.radarWeights;
-                    }
-                }
-
-                const levels = [0.25, 0.5, 0.75, 1.0];
-                gridGroup.innerHTML = levels.map(ratio => {
-                    const pts = [];
-                    for (let i = 0; i < totalAxes; i++) {
-                        const angle = (Math.PI * 2 * i) / totalAxes - Math.PI / 2;
-                        const x = cx + Math.cos(angle) * maxRadius * ratio;
-                        const y = cy + Math.sin(angle) * maxRadius * ratio;
-                        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
-                    }
-                    return `<polygon points="${pts.join(' ')}"></polygon>`;
-                }).join('');
-
-                axesGroup.innerHTML = RADAR_AXES.map((_, i) => {
-                    const angle = (Math.PI * 2 * i) / totalAxes - Math.PI / 2;
-                    const x = cx + Math.cos(angle) * maxRadius;
-                    const y = cy + Math.sin(angle) * maxRadius;
-                    return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"></line>`;
-                }).join('');
-
-                const polyPoints = [];
-                let nodesHtml = '';
-                let labelsHtml = '';
-
-                const isDark = document.documentElement.classList.contains('dark');
-                const strokeHex = isDark ? '#3B82F6' : '#1D4ED8';
-                const fillRgba = isDark ? 'rgba(59, 130, 246, 0.22)' : 'rgba(29, 78, 216, 0.15)';
-                polygonEl.setAttribute('stroke', strokeHex);
-                polygonEl.setAttribute('fill', fillRgba);
-
-                for (let i = 0; i < totalAxes; i++) {
-                    const axis = RADAR_AXES[i];
-                    const angle = (Math.PI * 2 * i) / totalAxes - Math.PI / 2;
-                    const norm = Math.max(0.15, Math.min(1, values[i] / 100));
-                    const px = cx + Math.cos(angle) * maxRadius * norm;
-                    const py = cy + Math.sin(angle) * maxRadius * norm;
-                    polyPoints.push(`${px.toFixed(1)},${py.toFixed(1)}`);
-
-                    const isHighlightedAxis = (activeSkillId && activeSkillId === axis.skillId) || (!activeSkillId && activePoleId === axis.poleId);
-                    const nodeRadius = isHighlightedAxis ? 5.5 : 4;
-
-                    nodesHtml += `
-                        <circle
-                            cx="${px.toFixed(1)}"
-                            cy="${py.toFixed(1)}"
-                            r="${nodeRadius}"
-                            fill="${strokeHex}"
-                            stroke="${isDark ? '#111827' : '#FFFFFF'}"
-                            stroke-width="1.5"
-                            class="cursor-pointer radar-axis-trigger"
-                            data-skill-id="${axis.skillId}"
-                            data-pole-id="${axis.poleId}"
-                        >
-                            <title>${axis.label} : ${values[i]}/100 (Cliquer pour filtrer)</title>
-                        </circle>
-                    `;
-
-                    const labelRadius = maxRadius + 18;
-                    const lx = cx + Math.cos(angle) * labelRadius;
-                    const ly = cy + Math.sin(angle) * labelRadius;
-                    let textAnchor = 'middle';
-                    if (Math.cos(angle) > 0.2) textAnchor = 'start';
-                    else if (Math.cos(angle) < -0.2) textAnchor = 'end';
-
-                    const labelWeight = isHighlightedAxis ? 'font-weight="700"' : 'font-weight="500"';
-                    labelsHtml += `
-                        <text
-                            x="${lx.toFixed(1)}"
-                            y="${ly.toFixed(1)}"
-                            text-anchor="${textAnchor}"
-                            dominant-baseline="middle"
-                            ${labelWeight}
-                            class="cursor-pointer hover:fill-cobalt-700 dark:hover:fill-cobalt-400 radar-axis-trigger"
-                            data-skill-id="${axis.skillId}"
-                            data-pole-id="${axis.poleId}"
-                        >${axis.label}</text>
-                    `;
-                }
-
-                polygonEl.setAttribute('points', polyPoints.join(' '));
-                nodesGroup.innerHTML = nodesHtml;
-                labelsGroup.innerHTML = labelsHtml;
-
-                document.querySelectorAll('.radar-axis-trigger').forEach(el => {
-                    el.addEventListener('click', () => {
-                        const sid = el.getAttribute('data-skill-id');
-                        const pid = el.getAttribute('data-pole-id');
-                        if (activeSkillId === sid) {
-                            activeSkillId = null;
-                            activePoleId = null;
-                        } else {
-                            activeSkillId = sid;
-                            activePoleId = pid;
-                        }
-                        syncUI();
-                    });
-                });
+            function renderStrengths() {
+                const el = document.getElementById('strengths-list');
+                if (!el) return;
+                el.innerHTML = RADAR_AXES.map(a => `
+                    <button type="button" class="bar-row ${activeSkillId === a.skillId ? 'on' : ''}" data-axis-skill="${a.skillId}" data-axis-pole="${a.poleId}">
+                        <div class="bar-top"><span>${a.label}</span><b>${a.baseValue}</b></div>
+                        <div class="bar"><i style="width:${a.baseValue}%"></i></div>
+                    </button>`).join('');
+                el.querySelectorAll('.bar-row').forEach(b => b.addEventListener('click', () => {
+                    const sid = b.getAttribute('data-axis-skill');
+                    activeSkillId = sid; activePoleId = b.getAttribute('data-axis-pole');
+                    syncUI();
+                    const row = document.querySelector(`[data-skill-row="${sid}"]`);
+                    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }));
             }
+
 
             /* =====================================================================
 4. RENDU DES ÉTUDES DE CAS & SYNCHRONISATION BIDIRECTIONNELLE
@@ -1864,7 +1492,6 @@
 
             function syncUI() {
                 renderSkillsPoles();
-                renderRadarChart();
                 renderProjects();
 
                 const matchingIds = getMatchingProjectIds();
@@ -2130,15 +1757,10 @@
                     iconSun.classList.add('hidden');
                     iconMoon.classList.remove('hidden');
                 }
-                renderRadarChart();
             }
 
             const savedTheme = localStorage.getItem('at-portfolio-theme');
-            if (savedTheme === 'dark') {
-                applyTheme(true);
-            } else {
-                applyTheme(false);
-            }
+            applyTheme(savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
 
             themeToggleBtn.addEventListener('click', () => {
                 const nextIsDark = !document.documentElement.classList.contains('dark');
@@ -2175,327 +1797,14 @@
                 link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
             });
 
-            /* =====================================================================
-8. MOTEUR CARTOGRAPHIQUE ALPIN ANIMÉ (MARCHING SQUARES TEMPS RÉEL)
-               ===================================================================== */
-            function initTopographicEngine() {
-                const canvas = document.getElementById('topo-bg-canvas');
-                if (!canvas) return;
-                const ctx = canvas.getContext('2d', { alpha: true });
-                if (!ctx) return;
-
-                let width = window.innerWidth;
-                let height = window.innerHeight;
-                let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-                const cols = 128;
-                const rows = 80;
-                const grid = new Float32Array(cols * rows);
-
-                const startTime = performance.now();
-                let currentScrollY = window.scrollY || 0;
-                let targetScrollY = currentScrollY;
-                let pointerX = 0;
-                let pointerY = 0;
-                let targetPointerX = 0;
-                let targetPointerY = 0;
-
-                const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-                const labelAnchors = [
-                    { levelIdx: 4,  rx: 0.14, ry: 0.22, x: 0, y: 0, angle: 0, initialized: false },
-                    { levelIdx: 8,  rx: 0.86, ry: 0.24, x: 0, y: 0, angle: 0, initialized: false },
-                    { levelIdx: 12, rx: 0.16, ry: 0.78, x: 0, y: 0, angle: 0, initialized: false },
-                    { levelIdx: 16, rx: 0.84, ry: 0.76, x: 0, y: 0, angle: 0, initialized: false }
-                ];
-
-                function resizeCanvas() {
-                    width = window.innerWidth;
-                    height = window.innerHeight;
-                    dpr = Math.min(window.devicePixelRatio || 1, 2);
-                    canvas.width = Math.round(width * dpr);
-                    canvas.height = Math.round(height * dpr);
-                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                }
-
-                resizeCanvas();
-                window.addEventListener('resize', resizeCanvas, { passive: true });
-                window.addEventListener('scroll', () => {
-                    targetScrollY = window.scrollY || 0;
-                }, { passive: true });
-                window.addEventListener('mousemove', (e) => {
-                    targetPointerX = (e.clientX / Math.max(1, width) - 0.5);
-                    targetPointerY = (e.clientY / Math.max(1, height) - 0.5);
-                }, { passive: true });
-
-                function hash2D(ix, iy) {
-                    const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
-                    return n - Math.floor(n);
-                }
-
-                function valueNoise(x, y) {
-                    const ix = Math.floor(x);
-                    const iy = Math.floor(y);
-                    const fx = x - ix;
-                    const fy = y - iy;
-
-                    const ux = fx * fx * fx * (fx * (fx * 6 - 15) + 10);
-                    const uy = fy * fy * fy * (fy * (fy * 6 - 15) + 10);
-
-                    const a = hash2D(ix, iy);
-                    const b = hash2D(ix + 1, iy);
-                    const c = hash2D(ix, iy + 1);
-                    const d = hash2D(ix + 1, iy + 1);
-
-                    return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
-                }
-
-                function alpineElevation(nx, ny, t) {
-                    const driftX = t * 0.022 + pointerX * 0.035;
-                    const driftY = t * 0.014 + currentScrollY * 0.00025 + pointerY * 0.035;
-                    const phase = t * 0.05;
-
-                    const sx = nx + driftX;
-                    const sy = ny + driftY;
-
-                    const warpX = valueNoise(sx * 2.1 + 1.7 + Math.cos(phase) * 0.35, sy * 2.1 + 9.2 + Math.sin(phase) * 0.35) - 0.5;
-                    const warpY = valueNoise(sx * 2.1 + 8.3 - Math.sin(phase) * 0.35, sy * 2.1 + 2.8 + Math.cos(phase) * 0.35) - 0.5;
-
-                    const px = sx * 2.55 + warpX * 1.15;
-                    const py = sy * 2.55 + warpY * 1.15;
-
-                    let amp = 0.55;
-                    let freq = 1.0;
-                    let sum = 0.0;
-                    let weight = 1.0;
-
-                    for (let o = 0; o < 4; o++) {
-                        let n = valueNoise(px * freq + o * 3.1 + phase * 0.25, py * freq + o * 1.7 - phase * 0.2);
-                        n = 1.0 - Math.abs(n * 2.0 - 1.0);
-                        n = n * n * weight;
-                        weight = Math.max(0.2, Math.min(1.0, n * 1.8));
-                        sum += n * amp;
-                        freq *= 2.05;
-                        amp *= 0.48;
-                    }
-
-                    const ridge = Math.sin((sx * 1.8 - sy * 1.3 + warpX * 0.6) * Math.PI) * 0.16;
-                    return sum + ridge;
-                }
-
-                function interp(v1, v2, level) {
-                    const denom = v2 - v1;
-                    if (Math.abs(denom) < 1e-6) return 0.5;
-                    return Math.max(0, Math.min(1, (level - v1) / denom));
-                }
-
-                function addSegment(x1, y1, x2, y2, anchorTracker) {
-                    ctx.moveTo(x1, y1);
-                    ctx.lineTo(x2, y2);
-
-                    if (anchorTracker) {
-                        const mx = (x1 + x2) * 0.5;
-                        const my = (y1 + y2) * 0.5;
-                        const d = Math.hypot(mx - anchorTracker.targetX, my - anchorTracker.targetY);
-                        if (d < anchorTracker.candidate.dist) {
-                            let angle = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
-                            if (angle > 90) angle -= 180;
-                            if (angle < -90) angle += 180;
-                            anchorTracker.candidate.dist = d;
-                            anchorTracker.candidate.x = mx;
-                            anchorTracker.candidate.y = my;
-                            anchorTracker.candidate.angle = angle;
-                            anchorTracker.candidate.found = true;
-                        }
-                    }
-                }
-
-                function traceLevel(level, dx, dy, anchorTracker) {
-                    for (let j = 0; j < rows - 1; j++) {
-                        const rowOffset = j * cols;
-                        const nextRowOffset = (j + 1) * cols;
-                        const y0 = j * dy;
-
-                        for (let i = 0; i < cols - 1; i++) {
-                            const v0 = grid[rowOffset + i];
-                            const v1 = grid[rowOffset + i + 1];
-                            const v2 = grid[nextRowOffset + i + 1];
-                            const v3 = grid[nextRowOffset + i];
-
-                            let stateIdx = 0;
-                            if (v0 >= level) stateIdx |= 1;
-                            if (v1 >= level) stateIdx |= 2;
-                            if (v2 >= level) stateIdx |= 4;
-                            if (v3 >= level) stateIdx |= 8;
-
-                            if (stateIdx === 0 || stateIdx === 15) continue;
-
-                            const x0 = i * dx;
-                            const topX = x0 + interp(v0, v1, level) * dx;
-                            const topY = y0;
-                            const rightX = x0 + dx;
-                            const rightY = y0 + interp(v1, v2, level) * dy;
-                            const bottomX = x0 + interp(v3, v2, level) * dx;
-                            const bottomY = y0 + dy;
-                            const leftX = x0;
-                            const leftY = y0 + interp(v0, v3, level) * dy;
-
-                            switch (stateIdx) {
-                                case 1:
-                                case 14:
-                                    addSegment(leftX, leftY, topX, topY, anchorTracker);
-                                    break;
-                                case 2:
-                                case 13:
-                                    addSegment(topX, topY, rightX, rightY, anchorTracker);
-                                    break;
-                                case 3:
-                                case 12:
-                                    addSegment(leftX, leftY, rightX, rightY, anchorTracker);
-                                    break;
-                                case 4:
-                                case 11:
-                                    addSegment(rightX, rightY, bottomX, bottomY, anchorTracker);
-                                    break;
-                                case 5:
-                                    addSegment(leftX, leftY, topX, topY, anchorTracker);
-                                    addSegment(rightX, rightY, bottomX, bottomY, anchorTracker);
-                                    break;
-                                case 6:
-                                case 9:
-                                    addSegment(topX, topY, bottomX, bottomY, anchorTracker);
-                                    break;
-                                case 7:
-                                case 8:
-                                    addSegment(leftX, leftY, bottomX, bottomY, anchorTracker);
-                                    break;
-                                case 10:
-                                    addSegment(topX, topY, rightX, rightY, anchorTracker);
-                                    addSegment(leftX, leftY, bottomX, bottomY, anchorTracker);
-                                    break;
-                            }
-                        }
-                    }
-                }
-
-                function renderFrame(now) {
-                    if (!document.hidden) {
-                        currentScrollY += (targetScrollY - currentScrollY) * 0.08;
-                        pointerX += (targetPointerX - pointerX) * 0.06;
-                        pointerY += (targetPointerY - pointerY) * 0.06;
-
-                        const elapsed = prefersReducedMotion ? 0 : (now - startTime) * 0.001;
-
-                        const styles = getComputedStyle(document.documentElement);
-                        const minorColor = styles.getPropertyValue('--topo-minor').trim() || '#E2E8F0';
-                        const majorColor = styles.getPropertyValue('--topo-major').trim() || '#CBD5E1';
-                        const labelColor = styles.getPropertyValue('--topo-label').trim() || '#94A3B8';
-                        const bgColor = styles.getPropertyValue('--bg-page').trim() || '#FFFFFF';
-
-                        const aspect = width / Math.max(1, height);
-                        for (let j = 0; j < rows; j++) {
-                            const ny = j / (rows - 1);
-                            for (let i = 0; i < cols; i++) {
-                                const nx = (i / (cols - 1)) * aspect;
-                                grid[j * cols + i] = alpineElevation(nx, ny, elapsed);
-                            }
-                        }
-
-                        ctx.clearRect(0, 0, width, height);
-
-                        const dx = width / (cols - 1);
-                        const dy = height / (rows - 1);
-                        const minVal = 0.06;
-                        const maxVal = 1.14;
-                        const numLevels = 18;
-
-                        const bestCandidates = labelAnchors.map(a => ({
-                            dist: Infinity,
-                            x: a.rx * width,
-                            y: a.ry * height,
-                            angle: 0,
-                            found: false
-                        }));
-
-                        ctx.beginPath();
-                        ctx.strokeStyle = minorColor;
-                        ctx.lineWidth = 0.8;
-                        ctx.lineCap = 'round';
-                        ctx.lineJoin = 'round';
-
-                        for (let l = 1; l < numLevels; l++) {
-                            if (l % 4 === 0) continue;
-                            const level = minVal + (l / numLevels) * (maxVal - minVal);
-                            traceLevel(level, dx, dy, null);
-                        }
-                        ctx.stroke();
-
-                        ctx.beginPath();
-                        ctx.strokeStyle = majorColor;
-                        ctx.lineWidth = 1.3;
-                        ctx.lineCap = 'round';
-                        ctx.lineJoin = 'round';
-
-                        for (let anchorIdx = 0; anchorIdx < labelAnchors.length; anchorIdx++) {
-                            const l = labelAnchors[anchorIdx].levelIdx;
-                            const level = minVal + (l / numLevels) * (maxVal - minVal);
-                            traceLevel(level, dx, dy, {
-                                targetX: labelAnchors[anchorIdx].rx * width,
-                                targetY: labelAnchors[anchorIdx].ry * height,
-                                candidate: bestCandidates[anchorIdx]
-                            });
-                        }
-                        ctx.stroke();
-
-                        ctx.font = '500 8.5px "JetBrains Mono", monospace';
-                        ctx.textAlign = 'center';
-                        ctx.textBaseline = 'middle';
-                        ctx.lineWidth = 3.5;
-                        ctx.strokeStyle = bgColor;
-                        ctx.fillStyle = labelColor;
-
-                        for (let idx = 0; idx < labelAnchors.length; idx++) {
-                            const anchor = labelAnchors[idx];
-                            const cand = bestCandidates[idx];
-                            if (!cand.found) continue;
-
-                            const jumpDist = Math.hypot(cand.x - anchor.x, cand.y - anchor.y);
-                            if (!anchor.initialized || jumpDist > 110) {
-                                anchor.x = cand.x;
-                                anchor.y = cand.y;
-                                anchor.angle = cand.angle;
-                                anchor.initialized = true;
-                            } else {
-                                anchor.x += (cand.x - anchor.x) * 0.16;
-                                anchor.y += (cand.y - anchor.y) * 0.16;
-                                let diff = cand.angle - anchor.angle;
-                                if (diff > 90) diff -= 180;
-                                if (diff < -90) angle += 180;
-                                anchor.angle += diff * 0.16;
-                            }
-
-                            const elevationMeters = Math.round(1150 + (anchor.levelIdx / numLevels) * 1450);
-                            ctx.save();
-                            ctx.translate(anchor.x, anchor.y);
-                            ctx.rotate((anchor.angle * Math.PI) / 180);
-                            ctx.strokeText(String(elevationMeters), 0, 0);
-                            ctx.fillText(String(elevationMeters), 0, 0);
-                            ctx.restore();
-                        }
-                    }
-
-                    if (!prefersReducedMotion) {
-                        requestAnimationFrame(renderFrame);
-                    }
-                }
-
-                requestAnimationFrame(renderFrame);
-            }
-
-            // Initialisation complète
-            initTopographicEngine();
             renderRecommendations();
             syncUI();
+            const revealEls = document.querySelectorAll('main > section, main > footer');
+            revealEls.forEach(el => el.classList.add('reveal'));
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+                revealEls.forEach(el => io.observe(el));
+            } else { revealEls.forEach(el => el.classList.add('in')); }
         });
     </script>
 </body>
