@@ -163,6 +163,26 @@ html.dark .skill-row{box-shadow:inset 0 0 0 1px var(--line)}
 .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0071e3,#7d5cff);animation:grow 1.1s var(--ease)}
 @keyframes grow{from{width:0}}
 
+/* Galeries horizontales */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:-24px -20px;padding:24px 20px 40px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;outline:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>.project-card{flex:0 0 min(86vw,440px);scroll-snap-align:start;scroll-snap-stop:always}
+.rail{cursor:grab}
+html body .rail .project-card{cursor:grab}
+.rail.dragging,.rail.settling{scroll-snap-type:none}
+.rail.dragging{user-select:none;-webkit-user-select:none}
+.rail.dragging,.rail.dragging *{cursor:grabbing!important}
+.rail img{-webkit-user-drag:none;user-select:none}
+.rail-ctl{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:-8px}
+.rail-count{font-size:14px;font-weight:600;color:var(--t2);font-variant-numeric:tabular-nums}
+.rail-ctl .icon-btn{width:44px;height:44px}
+.icon-btn:disabled{opacity:.3;cursor:default;transform:none}
+@media(max-width:639px){
+ .kpis{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 20px;scroll-padding-inline:20px;scrollbar-width:none}
+ .kpis::-webkit-scrollbar{display:none}
+ .kpi{flex:0 0 64%;scroll-snap-align:start}
+}
+
 /* Modale type "sheet" */
 #project-modal{background:rgba(0,0,0,.38)!important;-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%)}
 #project-modal>div{border-radius:32px;box-shadow:0 40px 120px rgba(0,0,0,.35)}
@@ -219,7 +239,7 @@ html.dark .skill-row{box-shadow:inset 0 0 0 1px var(--line)}
 <section aria-labelledby="hero-heading" class="hero">
   <span class="pill"><i></i>Arts &amp; Métiers ParisTech × Budapest University of Technology and Economics</span>
   <h1 id="hero-heading" class="hero-title">Alexis TABESSE</h1>
-  <p class="hero-sub">Recherche d'opportunités en <span class="grad">pilotage d'affaires / de projets complexes</span> <span class="hero-sub"> ↔ Septembre 2027</span></p>
+  <p class="hero-sub">Recherche d'opportunités en <span class="grad">pilotage d'affaires / de projets complexes</span> <span class="hero-sub"> ↔ Septembre 2027.</span></p>
   <p class="hero-loc"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"></path><circle cx="12" cy="11" r="2.5"></circle></svg><span>Normandie, France</span><span>•</span><span>REF // ENSAM × BME 2027</span></p>
   <div class="hero-cta">
     <a href="https://www.linkedin.com/in/alexis-tabesse-33844022a/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Profil LinkedIn <span aria-hidden="true">↗</span></a>
@@ -230,13 +250,13 @@ html.dark .skill-row{box-shadow:inset 0 0 0 1px var(--line)}
   <div class="bento">
     <div class="left">
       <div class="editorial-card quote-card">
-        <q>« Conception, pilotage de projet et optimisation de ressources appliqués aux systèmes complexes. »</q>
+        <q>« Je m'attaque aux systèmes complexes là où d'autres s'arrêtent : conception, pilotage de projet, optimisation de ressources. »</q>
         <p>Technicien devenu ingénieur, formé par l'alternance et le Programme Grande École des Arts et Métiers, j'allie rigueur d'exécution terrain (Chantier pharmaceutique, Marché de branchement Enedis, Conception électromécanique) et pilotage financier d'affaires. Formé en anglais à la BME, à l'aise en contexte technique international.</p>
       </div>
       <div class="kpis">
-        <div class="editorial-card kpi"><b>1 /  63</b><span>Classement BUT GEII</span><small>Major de promotion</small></div>
+        <div class="editorial-card kpi"><b>1 / 63</b><span>Classement BUT GEII</span><small>Major de promotion</small></div>
         <div class="editorial-card kpi"><b>41 / 1223</b><span>Classement ENSAM</span><small>Top 3,5 % Promo</small></div>
-        <div class="editorial-card kpi"><b>3,64 / 4</b><span>GPA BME Budapest</span><small>Thermal &amp; Mech. Eng.</small></div>
+        <div class="editorial-card kpi"><b>3,64/4</b><span>GPA BME Budapest</span><small>Thermal &amp; Mech. Eng.</small></div>
         <div class="editorial-card kpi"><b>925 / 990</b><span>Score TOEIC • ETS</span><small>Anglais des affaires</small></div>
       </div>
     </div>
@@ -291,9 +311,16 @@ html.dark .skill-row{box-shadow:inset 0 0 0 1px var(--line)}
 </div>
 
             <!-- Grille des 13 Études de Cas -->
-            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div id="projects-grid" class="rail" tabindex="0" aria-label="Études de cas : faire défiler horizontalement">
                 <!-- Généré dynamiquement en JavaScript -->
             </div>
+<div class="rail-ctl">
+  <span id="rail-count" class="rail-count">01 / 13</span>
+  <div class="flex gap-2">
+    <button id="rail-prev" type="button" class="icon-btn" aria-label="Projet précédent"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></button>
+    <button id="rail-next" type="button" class="icon-btn" aria-label="Projet suivant"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></button>
+  </div>
+</div>
         </section>
 
         <!-- =====================================================================
@@ -881,9 +908,9 @@ html.dark .skill-row{box-shadow:inset 0 0 0 1px var(--line)}
                     skills: ['cost-management', 'suivi-chantier', 'plan-prevention', 'gestion-achats', 'dalux', 'distrib-ht-bt', 'atex-nfc15100'],
                     problem: "Les environnements pharmaceutiques et industriels exigeants imposent une traçabilité qualité sans faille, le respect strict des exigences HSE (plans de prévention) et une coordination serrée des approvisionnements et sous-traitants.",
                     method: "Déploiement quotidien de Dalux pour le suivi des contrôles qualité et levées de réserves sur site, élaboration des plans de prévention, consultation fournisseurs et pilotage des achats et tableaux de bord sous Excel.",
-                    results: "Exécution conforme aux standards pharmaceutiques, fluidification des interfaces entre bureaux d'études, achats et équipes terrain, et montée en responsabilité autonome sur le suivi d'affaires.",
+                    results: "Exécution conforme aux standards pharmaceutiques, fluidification des interfaces entre bureaux d'études, achats et équipes terrain, et montée en responsabilité autonome sur le suivi d'affaires à Rouen.",
                     metrics: [
-                        { label: 'Surfaces cumulées des bâtiments', value: '40 000m²' },
+                        { label: 'Site Industriel', value: 'Novo Nordisk NNP6' },
                         { label: 'Outil Terrain', value: 'Dalux & HSE' },
                         { label: 'Rôle', value: 'Ass. Resp. Affaires' }
                     ]
@@ -1281,7 +1308,7 @@ html.dark .skill-row{box-shadow:inset 0 0 0 1px var(--line)}
                 const matchingIds = getMatchingProjectIds();
                 const hasFilter = Boolean(activeSkillId || activePoleId);
 
-                projectsGrid.innerHTML = PROJECTS_DATA.map((project, idx) => {
+                projectsGrid.innerHTML = PROJECTS_DATA.map((project, idx) => ({ project, idx })).sort((x, y) => hasFilter ? (matchingIds.includes(y.project.id) - matchingIds.includes(x.project.id)) : 0).map(({ project, idx }) => {
                     const isMatch = matchingIds.includes(project.id);
                     const stateClasses = !hasFilter
                         ? 'editorial-card-hover opacity-100'
@@ -1493,6 +1520,8 @@ html.dark .skill-row{box-shadow:inset 0 0 0 1px var(--line)}
             function syncUI() {
                 renderSkillsPoles();
                 renderProjects();
+                projectsGrid.scrollLeft = 0;
+                updateRail();
 
                 const matchingIds = getMatchingProjectIds();
                 const count = matchingIds.length;
@@ -1795,6 +1824,66 @@ html.dark .skill-row{box-shadow:inset 0 0 0 1px var(--line)}
             });
             document.querySelectorAll('.mobile-nav-link').forEach(link => {
                 link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            const railPrev = document.getElementById('rail-prev');
+            const railNext = document.getElementById('rail-next');
+            const railCount = document.getElementById('rail-count');
+            function railStep() {
+                const c = projectsGrid.querySelector('.project-card');
+                return c ? c.getBoundingClientRect().width + 16 : 400;
+            }
+            function updateRail() {
+                const n = projectsGrid.children.length;
+                if (!n) return;
+                const i = Math.min(n - 1, Math.round(projectsGrid.scrollLeft / railStep()));
+                railCount.textContent = `${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+                railPrev.disabled = projectsGrid.scrollLeft < 8;
+                railNext.disabled = projectsGrid.scrollLeft + projectsGrid.clientWidth >= projectsGrid.scrollWidth - 8;
+            }
+            projectsGrid.addEventListener('scroll', updateRail, { passive: true });
+            window.addEventListener('resize', updateRail);
+            railPrev.addEventListener('click', () => projectsGrid.scrollBy({ left: -railStep(), behavior: 'smooth' }));
+            railNext.addEventListener('click', () => projectsGrid.scrollBy({ left: railStep(), behavior: 'smooth' }));
+
+            // Glisser à la souris pour faire défiler les projets
+            let dragging = false, dragMoved = false, dragStartX = 0, dragStartScroll = 0, settleTimer = null;
+            projectsGrid.addEventListener('mousedown', e => {
+                if (e.button !== 0) return;
+                clearTimeout(settleTimer);
+                projectsGrid.classList.remove('settling');
+                dragging = true; dragMoved = false;
+                dragStartX = e.clientX; dragStartScroll = projectsGrid.scrollLeft;
+            });
+            window.addEventListener('mousemove', e => {
+                if (!dragging) return;
+                const dx = e.clientX - dragStartX;
+                if (!dragMoved && Math.abs(dx) > 5) { dragMoved = true; projectsGrid.classList.add('dragging'); }
+                if (dragMoved) { e.preventDefault(); projectsGrid.scrollLeft = dragStartScroll - dx; }
+            });
+            window.addEventListener('mouseup', e => {
+                if (!dragging) return;
+                dragging = false;
+                if (!dragMoved) return;
+                const step = railStep();
+                const dx = e.clientX - dragStartX;
+                let idx = Math.round(dragStartScroll / step);
+                if (-dx > step * 0.18) idx += 1; else if (dx > step * 0.18) idx -= 1;
+                idx = Math.max(0, Math.min(projectsGrid.children.length - 1, idx));
+                const target = Math.min(idx * step, projectsGrid.scrollWidth - projectsGrid.clientWidth);
+                projectsGrid.classList.add('settling');
+                projectsGrid.classList.remove('dragging');
+                projectsGrid.scrollTo({ left: target, behavior: 'smooth' });
+                settleTimer = setTimeout(() => projectsGrid.classList.remove('settling'), 600);
+            });
+            // un glissé ne doit pas ouvrir la fiche projet
+            projectsGrid.addEventListener('click', e => {
+                if (dragMoved) { e.stopPropagation(); e.preventDefault(); dragMoved = false; }
+            }, true);
+            projectsGrid.addEventListener('dragstart', e => e.preventDefault());
+            projectsGrid.addEventListener('keydown', e => {
+                if (e.key === 'ArrowRight') { e.preventDefault(); railNext.click(); }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); railPrev.click(); }
             });
 
             renderRecommendations();
